@@ -1,0 +1,3445 @@
+<!-- ... existing code ... -->
+  <!-- Google Fonts: Crisp Geometric Sans-Serif Display & Thai Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Cinzel:wght@500;600;700;800&family=Kanit:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dusty: {
+              50: '#F5F9FB',
+              100: '#E7F1F6',
+              200: '#CFE2EC',
+              300: '#AACCDD',
+              400: '#7FB0C8',
+              500: '#5C93B0',
+              600: '#467895',
+              700: '#385F78',
+              800: '#2E4D62',
+              900: '#253C4C',
+            },
+            cream: {
+              50: '#FFFFFF',
+              100: '#FBFDFD',
+              200: '#F1F6F8',
+              300: '#E2ECEF',
+            },
+            ink: {
+              900: '#1A2B36',
+              700: '#334B59',
+              500: '#647E8C',
+            }
+          },
+          fontFamily: {
+            editorial: ['var(--font-display)', 'sans-serif'],
+            pageant: ['"Montserrat"', '"Kanit"', 'sans-serif'],
+            sans: ['var(--font-body)', 'sans-serif'],
+            thai: ['var(--font-body)', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 14px 38px -10px rgba(70, 120, 149, 0.16)',
+            'card': '0 10px 28px -8px rgba(26, 43, 54, 0.06)',
+            'glass': '0 22px 50px -12px rgba(70, 120, 149, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Dynamic Geometric & Editorial Font Vibe Variables */
+    :root {
+      --font-display: 'Montserrat', 'Kanit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      --heading-tracking: 0.03em;
+    }
+
+    body[data-font-vibe="geometric"] {
+      --font-display: 'Montserrat', 'Kanit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      --heading-tracking: 0.03em;
+    }
+
+    body[data-font-vibe="seoul"] {
+      --font-display: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
+      --heading-tracking: 0.02em;
+    }
+
+    body[data-font-vibe="crown"] {
+      --font-display: 'Cinzel', 'Bodoni Moda', serif;
+      --font-body: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      --heading-tracking: 0.1em;
+    }
+
+    /* Custom Coastal Sky & Cloud-Mist Editorial Styles */
+    body {
+      background-color: #FBFDFD;
+      color: #1A2B36;
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    .font-editorial-tracked {
+      font-family: var(--font-display);
+      letter-spacing: var(--heading-tracking);
+    }
+
+    /* Scroll Progress Bar */
+    #scrollProgressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #5C93B0, #AACCDD, #FFFFFF, #467895);
+      z-index: 60;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Airy Coastal Sky & Soft Cloud Glow Background */
+    .seoul-bg-pattern {
+      background-color: #FBFDFD;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(127, 176, 200, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
+        radial-gradient(circle at 78% 26%, rgba(170, 204, 221, 0.20) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(231, 241, 246, 0.45) 0%, rgba(251, 253, 253, 0.92) 52%, rgba(245, 249, 251, 1) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Modern Luminous Glassmorphism Surface */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 34px -12px rgba(70, 120, 149, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-dusty {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(231, 241, 246, 0.76) 100%);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+      border: 1px solid rgba(170, 204, 221, 0.55);
+    }
+
+    /* Top Running Studio Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* IG Story Gradient Ring (Adapted to Seoul Dusty Blue & Pearl) */
+    .ig-seoul-ring {
+      background: linear-gradient(135deg, #5B8C9E 0%, #89B9C9 45%, #D2E4E9 75%, #477282 100%);
+      padding: 2.5px;
+    }
+
+    /* 3D Multi-Phone Hero Stage */
+    .phone-stage-perspective {
+      perspective: 1400px;
+    }
+    .phone-stack-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Interactive 3D Tilt & Spotlight Card */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.25s ease;
+    }
+    .tilt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(169, 204, 214, 0.26),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Custom 4-Point Star Cursor & Stardust Particles */
+    #customStarCursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      color: #5B8C9E;
+      font-size: 18px;
+      text-shadow: 0 0 10px rgba(123, 167, 183, 0.8);
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease-out, opacity 0.2s ease;
+    }
+    .stardust-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      color: #7BA7B7;
+      font-size: 12px;
+      animation: stardustFade 0.85s ease-out forwards;
+    }
+    @keyframes stardustFade {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -24px))) scale(0.2) rotate(90deg);
+      }
+    }
+
+    /* Interactive Before/After Slider Styles */
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-before-wrapper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      width: 50%;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 12px rgba(30, 41, 59, 0.35);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #477282;
+      border: 2px solid #7BA7B7;
+      box-shadow: 0 6px 20px rgba(30, 41, 59, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A9CCD6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5B8C9E;
+    }
+
+    /* Ticket Perforation Effect */
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background-color: #FAF9F6;
+      border-radius: 9999px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .ticket-notch-left { left: -11px; }
+    .ticket-notch-right { right: -11px; }
+  </style>
+</head>
+<body data-font-vibe="pageant" class="seoul-bg-pattern antialiased selection:bg-dusty-200 selection:text-dusty-900">
+
+  <!-- Top Scroll Progress Line & Custom 4-Point Star Cursor -->
+  <div id="scrollProgressBar"></div>
+  <div id="customStarCursor" class="hidden md:block">✦</div>
+
+  <!-- ==================== 1. RUNNING STUDIO TICKER & FONT VIBE BAR ==================== -->
+  <div class="bg-gradient-to-r from-dusty-700 via-dusty-600 to-dusty-700 text-white text-xs py-2 overflow-hidden border-b border-white/25 relative z-40">
+    <div class="animate-marquee flex items-center gap-8 tracking-[0.08em] uppercase font-semibold">
+      <span>✦ RAGEIN ✦ SEOUL — KOREAN EDITORIAL RETOUCHING ATELIER</span>
+      <span>•</span>
+      <span>จำกัดรอบละ 5 คิว / 5 SLOTS PER BATCH — จองเต็มเปิดรอบใหม่ทันที</span>
+      <span>•</span>
+      <span>OFFICIAL IG: @ragein_seoul.official &amp; OWNER: @ragein_nn</span>
+      <span>•</span>
+      <span>PHOTO RETOUCH • FACE SCULPT • DIGITAL MAKEUP • EVENING GOWN PAINTING</span>
+      <span>•</span>
+      <span>✦ RAGEIN ✦ SEOUL — PAGEANT &amp; SEOUL CLEAN AESTHETIC STUDIO</span>
+      <span>•</span>
+      <span>จำกัดรอบละ 5 คิว / 5 SLOTS PER BATCH — จองเต็มเปิดรอบใหม่ทันที</span>
+      <span>•</span>
+      <span>OFFICIAL IG: @ragein_seoul.official &amp; OWNER: @ragein_nn</span>
+      <span>•</span>
+      <span>PHOTO RETOUCH • FACE SCULPT • DIGITAL MAKEUP • EVENING GOWN PAINTING</span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-dusty-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Brand Identity with Pageant 4-Point Star Emblem -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div id="brandLogoContainer" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-dusty-400 via-dusty-600 to-dusty-800 text-white flex items-center justify-center shadow-soft ring-2 ring-white/80 group-hover:rotate-6 transition overflow-hidden">
+          <img id="brandLogoImg" src="" alt="RAGEIN SEOUL Logo" class="hidden w-full h-full object-cover" />
+          <span id="brandLogoSymbol" class="font-pageant text-lg font-extrabold">✦</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span id="brandNameDisplay" class="font-editorial-tracked text-base sm:text-xl font-extrabold uppercase text-ink-900">
+              RAGEIN <span class="text-dusty-500">✦</span> SEOUL
+            </span>
+          </div>
+          <p id="brandSubtitleDisplay" class="text-[10px] sm:text-[11px] text-ink-500 font-medium tracking-[0.06em] uppercase">Seoul Atelier • Retouch &amp; Couture</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden xl:flex items-center gap-6 text-[13px] font-medium tracking-[0.01em] text-ink-700">
+        <a href="#queue-section" class="hover:text-dusty-600 transition">Queue (5/Batch)</a>
+        <a href="#services-section" class="hover:text-dusty-600 transition">Services</a>
+        <a href="#aura-mirror-section" class="hover:text-dusty-600 transition flex items-center gap-1 text-dusty-700 font-semibold">
+          <span>✦ Glam Mirror</span>
+        </a>
+        <a href="#before-after-section" class="hover:text-dusty-600 transition">Before/After</a>
+        <a href="#collections-section" class="hover:text-dusty-600 transition">Lookbook</a>
+      </nav>
+
+      <!-- Right Actions: Font Vibe Switcher + Sparkle Toggle + Owner Login + Book -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Font Vibe Switcher Pill -->
+        <div class="hidden md:flex items-center bg-dusty-100/90 p-1 rounded-full border border-dusty-200/80 text-[11px] font-semibold">
+          <button onclick="setFontVibe('geometric')" data-vibe="geometric" class="font-vibe-btn px-2.5 py-1 rounded-full bg-dusty-600 text-white shadow-xs transition" title="Montserrat + Plus Jakarta + Kanit/Prompt">
+            Geometric Bold
+          </button>
+          <button onclick="setFontVibe('seoul')" data-vibe="seoul" class="font-vibe-btn px-2.5 py-1 rounded-full text-dusty-700 hover:bg-white/75 transition" title="Plus Jakarta + Anuphan">
+            Seoul Clean
+          </button>
+          <button onclick="setFontVibe('crown')" data-vibe="crown" class="font-vibe-btn px-2.5 py-1 rounded-full text-dusty-700 hover:bg-white/75 transition" title="Cinzel + Bodoni Moda + Prompt">
+            Crown Serif
+          </button>
+        </div>
+
+        <!-- Stardust Sparkle Toggle -->
+        <button id="sparkleToggleBtn" onclick="toggleSparkleEffect()" title="เปิด/ปิดเอฟเฟกต์ประกายดาว (Stardust Sparkles)" class="p-2 rounded-full bg-white/90 text-dusty-700 border border-dusty-200 hover:bg-dusty-100 transition text-xs font-bold flex items-center gap-1 shadow-2xs">
+          <span>✦</span>
+          <span id="sparkleStateLabel" class="hidden sm:inline text-[10px]">ON</span>
+        </button>
+
+        <!-- Owner Studio Login / Admin Toggle -->
+        <button id="ownerAuthBtn" onclick="handleOwnerButtonClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition shadow-2xs border border-dusty-300 bg-white/95 text-dusty-700 hover:bg-dusty-50">
+          <i data-lucide="lock" id="ownerBtnIcon" class="w-3.5 h-3.5"></i>
+          <span id="ownerBtnLabel" class="hidden sm:inline">Owner</span>
+        </button>
+
+        <!-- Primary Book CTA -->
+        <a href="#booking-section" class="px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-dusty-500 to-dusty-700 hover:from-dusty-600 hover:to-dusty-800 text-white text-xs font-bold tracking-wide uppercase shadow-soft ring-1 ring-white/50 transition">
+          จองคิว
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Font Vibe Bar -->
+    <div class="md:hidden flex items-center justify-between px-4 py-1.5 bg-dusty-50/90 border-t border-dusty-200/70 text-[11px]">
+      <span class="text-dusty-700 font-semibold">ฟอนต์ / Font Style:</span>
+      <div class="flex items-center gap-1">
+        <button onclick="setFontVibe('geometric')" data-vibe="geometric" class="font-vibe-btn px-2 py-0.5 rounded-full bg-dusty-600 text-white font-semibold">Geometric</button>
+        <button onclick="setFontVibe('seoul')" data-vibe="seoul" class="font-vibe-btn px-2 py-0.5 rounded-full text-dusty-700">Seoul</button>
+        <button onclick="setFontVibe('crown')" data-vibe="crown" class="font-vibe-btn px-2 py-0.5 rounded-full text-dusty-700">Crown</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== OWNER STUDIO ADMIN CONTROL BAR (VISIBLE ONLY WHEN LOGGED IN) ==================== -->
+  <div id="adminControlBanner" class="hidden bg-dusty-900 text-white border-b border-dusty-700 sticky top-16 sm:top-20 z-20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          OWNER STUDIO MODE ACTIVE
+        </span>
+        <span class="text-xs text-dusty-200 hidden md:inline">โหมดเจ้าของร้าน: เพิ่ม แก้ไข ลบ และอัปโหลดรูปภาพได้ทุกส่วนทันที</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="openLogoEditorModal()" class="px-3 py-1.5 rounded-xl bg-dusty-600 hover:bg-dusty-500 border border-dusty-400 text-white font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> แก้ไขโลโก้
+        </button>
+        <button onclick="openFloatingPhonesModal()" class="px-3 py-1.5 rounded-xl bg-dusty-600 hover:bg-dusty-500 border border-dusty-400 text-white font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> แก้ไข 3 การ์ดลอย
+        </button>
+        <button onclick="openPasswordChangeModal()" class="px-3 py-1.5 rounded-xl bg-dusty-800 hover:bg-dusty-700 border border-dusty-600 text-dusty-100 flex items-center gap-1.5 transition">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i> เปลี่ยนรหัสผ่าน
+        </button>
+        <button onclick="exportStudioBackup()" class="px-3 py-1.5 rounded-xl bg-dusty-800 hover:bg-dusty-700 border border-dusty-600 text-dusty-100 flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> สำรองข้อมูล
+        </button>
+        <label class="px-3 py-1.5 rounded-xl bg-dusty-800 hover:bg-dusty-700 border border-dusty-600 text-dusty-100 flex items-center gap-1.5 cursor-pointer transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> นำเข้า
+          <input type="file" accept=".json" onchange="importStudioBackup(event)" class="hidden" />
+        </label>
+        <button onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 flex items-center gap-1.5 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> ค่าเริ่มต้น
+        </button>
+        <div id="ragein-supabase-panel" class="w-full mt-2 pt-2 border-t border-dusty-700 flex flex-wrap items-center gap-2 text-xs text-ink-900">
+  <span class="text-dusty-200 font-semibold">Supabase:</span>
+  <input
+    id="ragein-sb-url"
+    type="text"
+    placeholder="Project URL (https://atnnlrghwynmzccotodk.supabase.co)"
+    class="px-2.5 py-1.5 rounded-lg bg-white text-ink-900 border border-dusty-400 min-w-[240px]"
+  />
+  <input
+    id="ragein-sb-key"
+    type="password"
+    placeholder="Publishable / anon key"
+    class="px-2.5 py-1.5 rounded-lg bg-white text-ink-900 border border-dusty-400 min-w-[200px]"
+  />
+  <button
+    id="ragein-sb-save"
+    type="button"
+    class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-semibold cursor-pointer"
+  >
+    บันทึก Supabase
+  </button>
+  <span id="ragein-sb-status" class="text-dusty-200"></span>
+</div>
+        <button onclick="logoutOwner()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> ออก
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. HERO WITH PAGEANT EDITORIAL TYPOGRAPHY & 3D MULTI-PHONE SHOWCASE ==================== -->
+  <section id="top" class="pt-10 pb-16 sm:pt-14 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Left Pageant-Luxury Editorial Pitch -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-dusty text-dusty-800 text-xs font-bold tracking-[0.12em] uppercase shadow-2xs">
+          <span class="text-dusty-600">✦</span>
+          <span>RAGEIN ✦ SEOUL ATELIER</span>
+        </div>
+
+        <h1 class="font-editorial-tracked text-3xl sm:text-5xl xl:text-[48px] font-extrabold text-ink-900 leading-[1.14] uppercase">
+          BOOK YOUR<br />
+          <span class="bg-gradient-to-r from-dusty-600 via-dusty-500 to-dusty-700 bg-clip-text text-transparent">RAGEIN SEOUL</span> SLOT
+        </h1>
+
+        <p class="font-editorial-tracked text-lg sm:text-2xl font-bold text-dusty-700 leading-snug uppercase">
+          AND GET YOUR SIGNATURE GLOW
+        </p>
+
+        <p class="text-sm sm:text-base text-ink-700 leading-relaxed max-w-xl">
+          สตูดิโอรีทัชภาพ ปรับรูปหน้า แต่งหน้าดิจิทัล และวาดชุดราตรีระดับนางงามและนิตยสารโซล
+          <span class="font-semibold text-dusty-700">จำกัดรอบละ 5 คิวเท่านั้น</span> เพื่อความประณีตไร้ที่ติในทุกองศา
+        </p>
+
+        <!-- Dual Instagram Storefront Badges (Inspired by Reference Store Buttons) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+          <!-- Official Studio IG Badge -->
+          <div class="tilt-card bg-gradient-to-br from-dusty-700 via-dusty-800 to-dusty-900 text-white rounded-3xl p-3.5 shadow-soft flex items-center justify-between gap-2.5 border border-white/20">
+            <button onclick="openIgStoryModal('studio')" class="flex items-center gap-3 min-w-0 text-left group">
+              <div class="ig-seoul-ring rounded-full shrink-0 group-hover:scale-105 transition">
+                <div class="w-11 h-11 rounded-full bg-cream-50 flex items-center justify-center text-dusty-700 font-pageant font-bold text-base">
+                  R✦S
+                </div>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-dusty-200 block">
+                  Official IG • ดูสตอรี่
+                </span>
+                <p class="text-xs sm:text-sm font-bold text-white truncate">@ragein_seoul.official</p>
+              </div>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="copyText('@ragein_seoul.official', 'คัดลอกไอจีร้าน @ragein_seoul.official แล้ว')" title="คัดลอกชื่อ IG" class="p-2 rounded-xl bg-dusty-700/80 text-dusty-100 hover:bg-dusty-600 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://instagram.com/ragein_seoul.official" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-xl bg-white text-dusty-800 text-xs font-bold hover:bg-dusty-100 transition">
+                IG ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Owner IG Badge -->
+          <div class="tilt-card bg-white text-ink-900 rounded-2xl p-3.5 shadow-card flex items-center justify-between gap-2.5 border border-dusty-200">
+            <button onclick="openIgStoryModal('owner')" class="flex items-center gap-3 min-w-0 text-left group">
+              <div class="ig-seoul-ring rounded-full shrink-0 group-hover:scale-105 transition">
+                <div class="w-11 h-11 rounded-full bg-dusty-100 flex items-center justify-center text-dusty-800 font-pageant font-bold text-base">
+                  NN
+                </div>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-dusty-600 block">
+                  Owner IG • ดูสตอรี่
+                </span>
+                <p class="text-xs sm:text-sm font-bold text-ink-900 truncate">@ragein_nn</p>
+              </div>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="copyText('@ragein_nn', 'คัดลอกไอจีเจ้าของร้าน @ragein_nn แล้ว')" title="คัดลอกชื่อ IG" class="p-2 rounded-xl bg-dusty-100 text-dusty-700 hover:bg-dusty-200 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="https://instagram.com/ragein_nn" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-xl bg-dusty-600 text-white text-xs font-bold hover:bg-dusty-700 transition">
+                IG ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Hero Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#booking-section" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-dusty-500 to-dusty-700 hover:from-dusty-600 hover:to-dusty-800 text-white font-semibold text-xs sm:text-sm tracking-wider uppercase shadow-soft ring-1 ring-white/50 flex items-center gap-2 transition">
+            <span>✦ จองคิวรอบปัจจุบัน / Reserve Slot</span>
+          </a>
+          <a href="#aura-mirror-section" class="px-5 py-3.5 rounded-2xl bg-white/85 hover:bg-white text-dusty-800 border border-dusty-200 font-semibold text-xs sm:text-sm tracking-wider uppercase shadow-card backdrop-blur-md flex items-center gap-2 transition">
+            <i data-lucide="wand-2" class="w-4 h-4 text-dusty-600"></i>
+            <span>ทดลองฟิลเตอร์เกาหลี</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Floating 3D Tilted Multi-Phone Showcase (Inspired by Reference Screenshot) -->
+      <div class="lg:col-span-6 phone-stage-perspective py-4" onmousemove="tiltHeroPhones(event, this)" onmouseleave="resetHeroPhones()">
+        <div class="flex items-center justify-end mb-2">
+          <button type="button" onclick="openFloatingPhonesModal()" class="admin-only hidden px-3 py-1.5 rounded-xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs font-semibold shadow-sm inline-flex items-center gap-1.5 transition">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span>แก้ไข 3 การ์ดที่ลอยอยู่</span>
+          </button>
+        </div>
+        <div id="heroPhoneStack" class="phone-stack-3d relative h-[410px] sm:h-[460px] flex items-center justify-center">
+          <!-- Ambient Sky & Cloud Halo Behind Phones -->
+          <div class="absolute w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-tr from-dusty-300/45 via-white/95 to-dusty-100/80 blur-2xl pointer-events-none"></div>
+
+          <!-- Phone 1 (Bottom/Left Tilted — Live Queue Pass Mockup) -->
+          <div id="floatingPhone1" class="absolute left-2 sm:left-8 bottom-3 w-[180px] sm:w-[215px] rounded-[28px] bg-ink-900 p-2 shadow-2xl border border-dusty-300/40 transform -rotate-12 -translate-x-2 translate-y-2 transition duration-300 hover:z-30 hover:scale-105">
+            <div class="bg-cream-50 rounded-[22px] p-3 space-y-2.5 overflow-hidden">
+              <div class="w-12 h-1 bg-ink-900/20 rounded-full mx-auto"></div>
+              <div class="flex items-center justify-between">
+                <span id="phone1HeaderLabel" class="font-pageant text-[9px] font-bold tracking-widest text-dusty-700">QUEUE PASS</span>
+                <span id="phone1PillLabel" class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[8px] font-bold">5 SLOTS</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-dusty-100/80 border border-dusty-200 space-y-1">
+                <p id="phoneMockBatchLabel" class="text-[10px] font-bold text-dusty-800">BATCH #1 OPEN</p>
+                <p id="phone1Subtext" class="text-[9px] text-ink-600">จำกัดรอบละ 5 คิวเท่านั้น</p>
+                <div class="grid grid-cols-5 gap-1 pt-1">
+                  <span class="h-1.5 rounded-full bg-dusty-600"></span>
+                  <span class="h-1.5 rounded-full bg-dusty-600"></span>
+                  <span class="h-1.5 rounded-full bg-dusty-300"></span>
+                  <span class="h-1.5 rounded-full bg-dusty-300"></span>
+                  <span class="h-1.5 rounded-full bg-dusty-300"></span>
+                </div>
+              </div>
+              <div id="phone1RateRows" class="text-[9px] text-ink-500 space-y-1">
+                <div class="flex justify-between"><span>รีทัชรูป</span><span class="font-bold text-ink-800">100-390฿</span></div>
+                <div class="flex justify-between"><span>ทำหน้า</span><span class="font-bold text-ink-800">100-200฿</span></div>
+                <div class="flex justify-between"><span>แต่งหน้า</span><span class="font-bold text-ink-800">25-30฿</span></div>
+                <div class="flex justify-between"><span>วาดชุดราตรี</span><span class="font-bold text-ink-800">300฿</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 2 (Center/Main Elevated — RAGEIN SEOUL Editorial Look) -->
+          <div id="floatingPhone2" class="relative z-20 w-[205px] sm:w-[240px] rounded-[32px] bg-ink-900 p-2.5 shadow-2xl border-2 border-white/80 animate-float-slow">
+            <div class="bg-white rounded-[24px] overflow-hidden">
+              <div class="pt-2 pb-1.5 px-3 flex items-center justify-between bg-cream-100 border-b border-dusty-100">
+                <span id="phone2TopBrand" class="font-pageant text-[9px] font-bold tracking-[0.2em] text-ink-900">RAGEIN ✦ SEOUL</span>
+                <span class="w-2 h-2 rounded-full bg-dusty-500"></span>
+              </div>
+              <div class="relative aspect-[3/3.6]">
+                <img
+                  id="phone2Image"
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
+                  onerror="this.src='https://placehold.co/500x650/EBF3F5/477282?text=RAGEIN+SEOUL'"
+                  alt="RAGEIN SEOUL App Preview"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-transparent to-transparent"></div>
+                <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+                  <p id="phone2Kicker" class="font-pageant text-[9px] tracking-[0.2em] text-dusty-200 uppercase">SIGNATURE RETOUCH</p>
+                  <p id="phone2Headline" class="text-xs font-bold leading-snug">ผิวใสฉ่ำวาว + ปรับรูปหน้าละมุน</p>
+                  <a id="phone2CtaText" href="#booking-section" class="mt-1.5 inline-block px-2.5 py-1 rounded-full bg-dusty-500 text-white text-[9px] font-bold tracking-wider uppercase">
+                    จองคิวเลย ✦
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone 3 (Right/Top Tilted — Evening Gown & IG Feed Mockup) -->
+          <div id="floatingPhone3" class="absolute right-2 sm:right-8 top-3 z-10 w-[180px] sm:w-[215px] rounded-[28px] bg-ink-900 p-2 shadow-2xl border border-dusty-300/40 transform rotate-12 translate-x-2 -translate-y-1 transition duration-300 hover:z-30 hover:scale-105">
+            <div class="bg-white rounded-[22px] overflow-hidden">
+              <div class="p-2.5 flex items-center gap-1.5 border-b border-dusty-100">
+                <div id="phone3Avatar" class="w-5 h-5 rounded-full bg-dusty-600 text-white flex items-center justify-center text-[8px] font-bold">R</div>
+                <div class="truncate">
+                  <p id="phone3Handle" class="text-[9px] font-bold text-ink-900 truncate">ragein_seoul.official</p>
+                  <p id="phone3Subtitle" class="text-[8px] text-dusty-600">Couture Gown Art</p>
+                </div>
+              </div>
+              <div class="aspect-[4/4.2] relative">
+                <img
+                  id="phone3Image"
+                  src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+                  onerror="this.src='https://placehold.co/500x550/D2E4E9/2E4A55?text=GOWN+ART'"
+                  alt="Evening Gown Painting"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute bottom-2 left-2 right-2 glass-panel rounded-xl p-2">
+                  <p id="phone3CardTitle" class="text-[9px] font-bold text-ink-900">วาดชุดราตรี / Gown Art</p>
+                  <p id="phone3CardPrice" class="text-[9px] font-bold text-dusty-700">300 THB • @ragein_nn</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. BATCH QUEUE SYSTEM (5 SLOTS / BATCH) ==================== -->
+  <section id="queue-section" class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="glass-panel rounded-[32px] p-6 sm:p-8 lg:p-10 shadow-soft border border-dusty-200/80 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-dusty-200/40 blur-2xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 relative z-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dusty-100 text-dusty-700 text-xs font-bold tracking-wider uppercase mb-2">
+            <span>✦ LIMITED 5 SLOTS PER BATCH SYSTEM</span>
+          </div>
+          <h2 class="font-editorial-tracked text-2xl sm:text-3xl font-bold text-ink-900 flex flex-wrap items-center gap-2.5 uppercase">
+            <span>สถานะคิวรอบปัจจุบัน / Current Queue</span>
+            <span id="batchTitleBadge" class="px-3.5 py-1 rounded-full bg-dusty-600 text-white text-xs sm:text-sm font-sans font-bold tracking-normal">
+              Batch #1
+            </span>
+          </h2>
+          <p class="text-sm text-ink-600 mt-1">
+            รับงานรอบละ 5 คิวเท่านั้น เพื่อความประณีตสูงสุด — เมื่อคิวเต็ม 5/5 สามารถกดเปิดรับรอบถัดไปอีก 5 คิวได้ทันที
+          </p>
+        </div>
+
+        <!-- Batch Controls & Live Counter -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="px-4 py-2.5 rounded-2xl bg-cream-100 border border-dusty-200 text-right">
+            <p class="text-[11px] text-ink-500 font-medium">โควตาว่างรอบนี้ / Available</p>
+            <p id="availableSlotCounter" class="text-xl font-bold text-dusty-700">ว่าง 5 / 5 คิว</p>
+          </div>
+
+          <button id="openNextBatchBtn" onclick="openNextBatch()" class="px-5 py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs sm:text-sm font-semibold shadow-soft flex items-center gap-2 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span id="openNextBatchBtnText">เปิดรับรอบถัดไป (+5 คิว)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Visual Queue Slot Cards -->
+      <div id="queueSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Notice Banner when Batch is Full -->
+      <div id="batchFullBanner" class="hidden mt-6 p-4 rounded-2xl bg-dusty-100 border border-dusty-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-dusty-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-ink-900">คิวรอบปัจจุบันเต็มครบ 5/5 คิวแล้ว! (Batch Full)</p>
+            <p class="text-xs text-ink-600">สามารถกดปุ่มเปิดรับรอบถัดไปอีก 5 คิวเพื่อจองคิวต่อเนื่องได้เลยค่ะ</p>
+          </div>
+        </div>
+        <button onclick="openNextBatch()" class="px-5 py-2.5 rounded-xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs font-bold shadow-sm transition shrink-0">
+          ปลดล็อกรอบถัดไป +5 คิวทันที
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SERVICES, RATES & SMART BUDGET CALCULATOR ==================== -->
+  <section id="services-section" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-dusty-600">✦ Service Menu &amp; Rates</span>
+        <h2 class="font-editorial-tracked text-2xl sm:text-4xl font-bold text-ink-900 mt-1 uppercase">
+          รายการบริการ &amp; เรทราคา <span class="text-dusty-600">ATELIER MENU</span>
+        </h2>
+        <p class="text-sm text-ink-600 mt-1">
+          เลือกบริการที่ต้องการเพื่อคำนวณงบประมาณเบื้องต้น หรือกดจองคิวได้ทันที (ราคาขึ้นอยู่กับความละเอียดของภาพ)
+        </p>
+      </div>
+
+      <!-- Admin Add Service Button -->
+      <button onclick="openServiceModal()" class="admin-only hidden px-4 py-2.5 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs sm:text-sm font-semibold shadow-soft flex items-center gap-2 self-start md:self-auto transition">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>เพิ่มบริการใหม่ (Add Service)</span>
+      </button>
+    </div>
+
+    <!-- Services Grid -->
+    <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- Smart Budget Estimator (Synced with Services) -->
+    <div class="mt-10 glass-panel rounded-[28px] p-6 sm:p-8 shadow-card border border-dusty-200">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-xl">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-dusty-600 uppercase tracking-[0.18em]">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Smart Budget Estimator • เครื่องคำนวณงบอัตโนมัติ</span>
+          </div>
+          <h3 class="text-xl font-bold text-ink-900">ประเมินราคาแต่งภาพของคุณ / Estimate Your Total</h3>
+          <p class="text-xs sm:text-sm text-ink-600">
+            ติ๊กเลือกบริการและระบุจำนวนภาพ ระบบจะคำนวณช่วงราคาประเมินและซิงก์ไปยังฟอร์มจองคิวให้อัตโนมัติ
+          </p>
+        </div>
+
+        <!-- Photo Quantity Selector -->
+        <div class="flex items-center gap-3 bg-cream-100 px-4 py-2.5 rounded-2xl border border-dusty-200 self-start lg:self-center">
+          <span class="text-xs font-semibold text-ink-700">จำนวนรูป / Photos:</span>
+          <button onclick="changeCalcQty(-1)" class="w-8 h-8 rounded-xl bg-white border border-dusty-200 text-dusty-700 font-bold hover:bg-dusty-50">-</button>
+          <span id="calcPhotoQty" class="w-8 text-center font-bold text-ink-900">1</span>
+          <button onclick="changeCalcQty(1)" class="w-8 h-8 rounded-xl bg-white border border-dusty-200 text-dusty-700 font-bold hover:bg-dusty-50">+</button>
+        </div>
+      </div>
+
+      <!-- Synced Service Checkboxes -->
+      <div id="calculatorServicePills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Estimated Result Bar -->
+      <div class="mt-6 pt-5 border-t border-dusty-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-ink-500">งบประมาณประเมินรวม / Estimated Range:</p>
+          <p id="calcEstimatedTotal" class="text-2xl sm:text-3xl font-bold text-dusty-700">0 THB</p>
+        </div>
+        <button onclick="applyCalculatorToBooking()" class="px-6 py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white text-sm font-semibold shadow-soft flex items-center justify-center gap-2 transition">
+          <span>ใช้รายการนี้จองคิวเลย / Apply to Booking</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.5 INTERACTIVE SEOUL GLAM AURA MIRROR (UNIQUE STUDIO FEATURE) ==================== -->
+  <section id="aura-mirror-section" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="glass-panel rounded-[32px] p-6 sm:p-9 shadow-soft border border-dusty-200">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-dusty-600">✦ Interactive Atelier Lab</span>
+          <h2 class="font-editorial-tracked text-2xl sm:text-3xl font-bold text-ink-900 mt-1 uppercase">
+            SEOUL GLAM MIRROR <span class="text-dusty-600">• ทดลองโทนภาพ</span>
+          </h2>
+          <p class="text-sm text-ink-600 mt-1">
+            ลองเลือกโทนรีทัชซิกเนเจอร์ของ RAGEIN SEOUL หรืออัปโหลดรูปของคุณเองเพื่อพรีวิวโทนแสงและกดจองลุคนั้นได้ทันที
+          </p>
+        </div>
+
+        <label class="px-4 py-2.5 rounded-2xl bg-white hover:bg-dusty-50 text-dusty-700 border border-dusty-300 text-xs font-bold cursor-pointer shadow-sm inline-flex items-center gap-2 self-start md:self-auto transition">
+          <i data-lucide="upload-cloud" class="w-4 h-4 text-dusty-600"></i>
+          <span>อัปโหลดรูปของคุณมาลองโทน / Try Your Photo</span>
+          <input type="file" accept="image/*" onchange="handleAuraMirrorUpload(event)" class="hidden" />
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <!-- Left Live Filtered Preview Canvas -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-[26px] overflow-hidden aspect-[4/4] bg-dusty-100 border border-dusty-200 shadow-card">
+            <img
+              id="auraMirrorImg"
+              src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85"
+              onerror="this.src='https://placehold.co/800x800/EBF3F5/477282?text=SEOUL+GLAM+MIRROR'"
+              alt="Seoul Glam Mirror Preview"
+              class="w-full h-full object-cover transition-all duration-300"
+            />
+            <div id="auraTintOverlay" class="absolute inset-0 pointer-events-none transition-all duration-300" style="background: rgba(169, 204, 214, 0.12); mix-blend-mode: soft-light;"></div>
+
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-dusty-800 text-[11px] font-bold tracking-wider uppercase shadow-sm">
+              ✦ <span id="activeAuraBadge">SEOUL GLASS SKIN</span>
+            </div>
+            <div class="absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-ink-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
+              ความเข้มฟิลเตอร์: <span id="auraIntensityValue">75%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Preset Controls & Instant Look Booking -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-ink-700 mb-2.5">1. เลือกโทนซิกเนเจอร์ / Choose Signature Look:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="selectAuraPreset('glass')" data-preset="glass" class="aura-preset-btn text-left p-3.5 rounded-2xl border-2 border-dusty-600 bg-dusty-50 transition">
+                <p class="text-xs font-bold text-ink-900">✦ Seoul Glass Skin</p>
+                <p class="text-[11px] text-dusty-700 mt-0.5">ผิวใสฉ่ำวาวคลีนละมุน (รีทัชรูป)</p>
+              </button>
+              <button type="button" onclick="selectAuraPreset('pageant')" data-preset="pageant" class="aura-preset-btn text-left p-3.5 rounded-2xl border border-dusty-200 bg-white hover:bg-dusty-50/60 transition">
+                <p class="text-xs font-bold text-ink-900">✦ Miss Universe Stage Glow</p>
+                <p class="text-[11px] text-ink-500 mt-0.5">ออร่าเวทีนางงาม + ปรับรูปหน้า</p>
+              </button>
+              <button type="button" onclick="selectAuraPreset('peach')" data-preset="peach" class="aura-preset-btn text-left p-3.5 rounded-2xl border border-dusty-200 bg-white hover:bg-dusty-50/60 transition">
+                <p class="text-xs font-bold text-ink-900">✦ Soft Korean Peach</p>
+                <p class="text-[11px] text-ink-500 mt-0.5">แต่งหน้าโทนพีชไอดอลเกาหลี</p>
+              </button>
+              <button type="button" onclick="selectAuraPreset('royal')" data-preset="royal" class="aura-preset-btn text-left p-3.5 rounded-2xl border border-dusty-200 bg-white hover:bg-dusty-50/60 transition">
+                <p class="text-xs font-bold text-ink-900">✦ Royal Evening Couture</p>
+                <p class="text-[11px] text-ink-500 mt-0.5">หรูหราสำหรับงานวาดชุดราตรี</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Intensity Slider -->
+          <div class="p-4 rounded-2xl bg-cream-100 border border-dusty-200">
+            <div class="flex justify-between text-xs font-bold text-ink-700 mb-2">
+              <span>2. ปรับระดับความละมุน / Glow Intensity</span>
+              <span id="auraSliderLabel" class="text-dusty-700">75%</span>
+            </div>
+            <input type="range" id="auraIntensitySlider" min="15" max="100" value="75" oninput="updateAuraIntensity(this.value)" class="w-full accent-[#5B8C9E] cursor-pointer" />
+          </div>
+
+          <!-- Recommended Service Summary & Book CTA -->
+          <div class="p-4 rounded-2xl bg-dusty-100/80 border border-dusty-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-dusty-700">บริการที่แนะนำสำหรับลุคนี้:</p>
+              <p id="auraRecommendedText" class="text-sm font-bold text-ink-900">รีทัชรูป (Photo Retouching) • 100-390 THB</p>
+            </div>
+            <button type="button" onclick="bookSelectedAuraLook()" class="px-5 py-3 rounded-xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs font-bold tracking-wider uppercase shadow-sm shrink-0 transition">
+              จองลุคนี้เลย ✦
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. INTERACTIVE BEFORE / AFTER COMPARISON SLIDER ==================== -->
+  <section id="before-after-section" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-dusty-600">✦ Interactive Comparison</span>
+        <h2 class="font-editorial-tracked text-2xl sm:text-4xl font-bold text-ink-900 mt-1 uppercase">
+          เปรียบเทียบผลงาน <span class="text-dusty-600">BEFORE &amp; AFTER</span>
+        </h2>
+        <p class="text-sm text-ink-600 mt-1">
+          เลื่อนแถบตรงกลางซ้าย-ขวาเพื่อดูรายละเอียดงานรีทัชผิว ปรับโครงหน้า และแสงสีสไตล์เกาหลี
+        </p>
+      </div>
+
+      <!-- Admin Add Before/After Case Button -->
+      <button onclick="openBeforeAfterModal()" class="admin-only hidden px-4 py-2.5 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs sm:text-sm font-semibold shadow-soft flex items-center gap-2 self-start md:self-auto transition">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>เพิ่มเคส Before / After</span>
+      </button>
+    </div>
+
+    <!-- Before / After Case Cards Grid -->
+    <div id="beforeAfterGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== 7. BILINGUAL COLLECTIONS & MODEL LOOKBOOK ==================== -->
+  <section id="collections-section" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-dusty-600">✦ Archive &amp; Model Muse</span>
+        <h2 class="font-editorial-tracked text-2xl sm:text-4xl font-bold text-ink-900 mt-1 uppercase">
+          คอลเลกชัน &amp; ภาพนางแบบ <span class="text-dusty-600">LOOKBOOK</span>
+        </h2>
+        <p class="text-sm text-ink-600 mt-1">
+          คลิกที่การ์ดเพื่อขยายดูรายละเอียดงานแบบเต็มตา พร้อมรายละเอียดบริการสองภาษา (ไทย + English)
+        </p>
+      </div>
+
+      <!-- Admin Add Collection/Model Button -->
+      <button onclick="openCollectionModal()" class="admin-only hidden px-4 py-2.5 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs sm:text-sm font-semibold shadow-soft flex items-center gap-2 self-start md:self-auto transition">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>เพิ่มคอลเลกชัน / นางแบบ</span>
+      </button>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap items-center gap-2 mb-8">
+      <button onclick="setCollectionFilter('all')" data-filter="all" class="col-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-dusty-600 text-white shadow-sm transition">
+        ทั้งหมด / All Lookbook
+      </button>
+      <button onclick="setCollectionFilter('collection')" data-filter="collection" class="col-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-700 border border-dusty-200 hover:bg-dusty-50 transition">
+        คอลเลกชันพิเศษ / Collections
+      </button>
+      <button onclick="setCollectionFilter('model')" data-filter="model" class="col-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-700 border border-dusty-200 hover:bg-dusty-50 transition">
+        ภาพนางแบบ / Model Muse
+      </button>
+    </div>
+
+    <!-- Collections & Model Lookbook Grid -->
+    <div id="collectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== 8. BILINGUAL BOOKING & INSTAGRAM DM BRIDGE ==================== -->
+  <section id="booking-section" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Booking Form -->
+      <div class="lg:col-span-7 glass-panel rounded-[32px] p-6 sm:p-9 shadow-soft border border-dusty-200">
+        <div class="flex items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-dusty-600">✦ Reserve Your Slot</span>
+            <h2 class="font-editorial-tracked text-xl sm:text-3xl font-bold text-ink-900 mt-1 uppercase">
+              ฟอร์มจองคิว &amp; ส่งบรีฟงาน <span class="text-dusty-600">BOOKING</span>
+            </h2>
+          </div>
+          <span id="formBatchIndicator" class="px-3.5 py-1.5 rounded-full bg-dusty-100 text-dusty-700 text-xs font-bold shrink-0">
+            Batch #1 • ว่าง 5 คิว
+          </span>
+        </div>
+
+        <form id="bookingForm" onsubmit="submitBookingForm(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1.5">
+                ชื่อเล่น / Client Name <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="bookClientName" required placeholder="เช่น น้องมิ้นท์ / Mint" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-dusty-200 text-sm focus:outline-none focus:border-dusty-500 focus:bg-white transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1.5">
+                Instagram ลูกค้า / Your IG Handle <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="bookClientIG" required placeholder="เช่น @your_ig_name" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-dusty-200 text-sm focus:outline-none focus:border-dusty-500 focus:bg-white transition" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-bold text-ink-700">
+                เลือกบริการที่ต้องการจอง / Select Services (TH + EN) <span class="text-rose-500">*</span>
+              </label>
+              <span class="text-[11px] text-dusty-600 font-medium">เลือกได้มากกว่า 1 รายการ</span>
+            </div>
+            <div id="bookingServiceCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1.5">
+                จำนวนรูปภาพ / Number of Photos
+              </label>
+              <input type="number" id="bookPhotoCount" min="1" max="50" value="1" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-dusty-200 text-sm focus:outline-none focus:border-dusty-500 focus:bg-white transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1.5">
+                สไตล์โทนภาพที่ต้องการ / Aesthetic Style
+              </label>
+              <select id="bookStyleTone" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-dusty-200 text-sm focus:outline-none focus:border-dusty-500 focus:bg-white transition">
+                <option value="Seoul Glass Skin (ผิวใสฉ่ำวาวธรรมชาติ)">Seoul Glass Skin (ผิวใสฉ่ำวาวธรรมชาติ)</option>
+                <option value="Miss Universe Stage Glow (ออร่าเวทีนางงาม)">Miss Universe Stage Glow (ออร่าเวทีนางงาม)</option>
+                <option value="Soft Pastel Editorial (คลีนละมุนนิตยสาร)">Soft Pastel Editorial (คลีนละมุนนิตยสาร)</option>
+                <option value="Glam Evening & Gown (หรูหราออกงาน/วาดชุด)">Glam Evening &amp; Gown (หรูหราออกงาน/วาดชุด)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1.5">
+              รายละเอียดบรีฟเพิ่มเติม / Retouching Notes
+            </label>
+            <textarea id="bookNotes" rows="3" placeholder="ระบุรายละเอียด เช่น เก็บไรผม, ปรับหน้าเรียวเล็กน้อย, แต่งหน้าโทนชมพูพีช, หรือวาดชุดราตรีสีฟ้า..." class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-dusty-200 text-sm focus:outline-none focus:border-dusty-500 focus:bg-white transition"></textarea>
+          </div>
+
+          <button type="submit" id="submitBookingBtn" class="w-full py-4 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-soft flex items-center justify-center gap-2 transition">
+            <i data-lucide="ticket" class="w-5 h-5"></i>
+            <span>ยืนยันจองคิว &amp; ออกบัตรคิวส่ง IG / Confirm &amp; Generate Pass</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Digital Queue Pass & Direct Instagram Notification Bridge -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-white rounded-[32px] p-6 sm:p-7 shadow-glass border border-dusty-200 relative overflow-hidden">
+          <div class="ticket-notch-left border-r border-dusty-200"></div>
+          <div class="ticket-notch-right border-l border-dusty-200"></div>
+
+          <div class="flex items-center justify-between pb-4 border-b border-dashed border-dusty-300">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-dusty-500">RAGEIN ✦ SEOUL • OFFICIAL PASS</p>
+              <h3 class="font-editorial-tracked text-xl font-bold text-ink-900 uppercase">บัตรคิวดิจิทัล / E-Ticket</h3>
+            </div>
+            <span id="passCodeBadge" class="px-3 py-1.5 rounded-xl bg-dusty-600 text-white font-mono text-xs font-bold">
+              READY TO BOOK
+            </span>
+          </div>
+
+          <div id="queuePassContent" class="py-5 space-y-3 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-dusty-50 border border-dusty-100 text-center space-y-1.5">
+              <span class="text-xl text-dusty-500 block">✦</span>
+              <p class="font-bold text-ink-900">ยังไม่มีรายการจองใหม่ในขณะนี้</p>
+              <p class="text-xs text-ink-500">กรอกฟอร์มด้านซ้ายเพื่อรับรหัสคิว (เช่น #RS-B1-01) และส่งแจ้งเตือนไปยัง Instagram ร้านทันที</p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-dashed border-dusty-300 space-y-2.5">
+            <p class="text-[11px] font-bold text-ink-500 uppercase tracking-wider text-center">
+              แจ้งเตือนคิวไปยัง Instagram / Send Queue via IG DM
+            </p>
+
+            <button onclick="copyAndOpenIG('https://instagram.com/ragein_seoul.official', '@ragein_seoul.official')" class="w-full py-3 px-4 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center justify-between transition">
+              <span class="flex items-center gap-2">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span>คัดลอกใบคิว &amp; เปิด IG ร้าน (@ragein_seoul.official)</span>
+              </span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </button>
+
+            <button onclick="copyAndOpenIG('https://instagram.com/ragein_nn', '@ragein_nn')" class="w-full py-3 px-4 rounded-2xl bg-dusty-100 hover:bg-dusty-200 text-dusty-800 text-xs sm:text-sm font-semibold flex items-center justify-between transition">
+              <span class="flex items-center gap-2">
+                <i data-lucide="user-check" class="w-4 h-4 text-dusty-600"></i>
+                <span>คัดลอกใบคิว &amp; ทัก IG เจ้าของร้าน (@ragein_nn)</span>
+              </span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Instagram Story Highlights Card -->
+        <div class="glass-dusty rounded-[28px] p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-dusty-800 flex items-center gap-1.5 tracking-wider uppercase">
+              <span>✦ SEOUL ATELIER HIGHLIGHTS</span>
+            </span>
+            <button onclick="openIgStoryModal('studio')" class="text-[11px] text-dusty-700 font-bold underline hover:text-dusty-900">
+              เปิดดูสตอรี่ร้าน ↗
+            </button>
+          </div>
+          <div class="grid grid-cols-4 gap-2.5 text-center">
+            <button onclick="openIgStoryModal('studio')" class="group">
+              <div class="ig-seoul-ring rounded-full w-14 h-14 mx-auto mb-1.5 group-hover:scale-105 transition">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-lg">✨</div>
+              </div>
+              <span class="text-[11px] font-semibold text-ink-700">Price List</span>
+            </button>
+            <a href="#before-after-section" class="group">
+              <div class="ig-seoul-ring rounded-full w-14 h-14 mx-auto mb-1.5 group-hover:scale-105 transition">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-lg">🪄</div>
+              </div>
+              <span class="text-[11px] font-semibold text-ink-700">Before/After</span>
+            </a>
+            <a href="#collections-section" class="group">
+              <div class="ig-seoul-ring rounded-full w-14 h-14 mx-auto mb-1.5 group-hover:scale-105 transition">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-lg">👗</div>
+              </div>
+              <span class="text-[11px] font-semibold text-ink-700">Gown Art</span>
+            </a>
+            <button onclick="openIgStoryModal('owner')" class="group">
+              <div class="ig-seoul-ring rounded-full w-14 h-14 mx-auto mb-1.5 group-hover:scale-105 transition">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-lg">👑</div>
+              </div>
+              <span class="text-[11px] font-semibold text-ink-700">@ragein_nn</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="mt-16 border-t border-dusty-200 bg-white/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-editorial-tracked text-2xl font-bold text-ink-900 uppercase">RAGEIN <span class="text-dusty-500">✦</span> SEOUL</p>
+        <p class="text-xs text-ink-500 mt-1">
+          Korean Editorial Retouching, Face Sculpt, Digital Makeup &amp; Evening Gown Painting Studio
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+        <a href="https://instagram.com/ragein_seoul.official" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-dusty-100 text-dusty-700 hover:bg-dusty-200 transition flex items-center gap-1.5">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+          <span>@ragein_seoul.official</span>
+        </a>
+        <a href="https://instagram.com/ragein_nn" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-dusty-100 text-dusty-700 hover:bg-dusty-200 transition flex items-center gap-1.5">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+          <span>@ragein_nn</span>
+        </a>
+        <button onclick="handleOwnerButtonClick()" class="px-4 py-2 rounded-full border border-dusty-200 text-ink-500 hover:text-dusty-700 transition">
+          Owner Studio Portal
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS (OWNER LOGIN, EDITORS, LOOKBOOK LIGHTBOX, IG STORY VIEWER) ==================== -->
+
+  <!-- Lookbook Quick-Zoom Lightbox Modal -->
+  <div id="lookbookLightboxModal" class="fixed inset-0 z-50 hidden bg-ink-900/70 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-[32px] max-w-3xl w-full overflow-hidden shadow-2xl border border-dusty-200 relative my-8">
+      <button onclick="closeModal('lookbookLightboxModal')" class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/90 text-ink-800 hover:bg-dusty-100 shadow-md">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-6 bg-dusty-100 aspect-[4/4.6] md:aspect-auto">
+          <img id="lightboxImg" src="" alt="Lookbook Detail" class="w-full h-full object-cover" />
+        </div>
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <span id="lightboxCategoryBadge" class="inline-block px-3 py-1 rounded-full bg-dusty-100 text-dusty-700 text-[11px] font-bold tracking-wider uppercase">
+              COLLECTION
+            </span>
+            <div>
+              <h3 id="lightboxTitleTh" class="text-xl sm:text-2xl font-bold text-ink-900"></h3>
+              <p id="lightboxTitleEn" class="font-editorial-tracked text-xs sm:text-sm font-semibold text-dusty-600 uppercase mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-2xl bg-dusty-50 border border-dusty-200 text-xs font-semibold text-dusty-800">
+              <span class="block text-[10px] uppercase tracking-wider text-dusty-500 mb-0.5">บริการที่ใช้ / Services Used:</span>
+              <span id="lightboxTags"></span>
+            </div>
+            <p id="lightboxDescTh" class="text-xs sm:text-sm text-ink-700 leading-relaxed"></p>
+            <p id="lightboxDescEn" class="text-xs text-ink-400 italic leading-relaxed"></p>
+          </div>
+
+          <div class="pt-3 border-t border-dusty-100 flex flex-col gap-2">
+            <button onclick="bookFromLookbookLightbox()" class="w-full py-3.5 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white text-xs sm:text-sm font-bold tracking-wider uppercase shadow-soft transition">
+              ✦ จองคิวสไตล์ลุคนี้ / Book This Look
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Instagram Story Viewer Modal -->
+  <div id="igStoryModal" class="fixed inset-0 z-50 hidden bg-ink-900/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-ink-900 text-white rounded-[32px] max-w-sm w-full overflow-hidden shadow-2xl border border-dusty-400/30 relative">
+      <!-- Progress Bars -->
+      <div class="grid grid-cols-3 gap-1.5 p-3 pb-0">
+        <div class="h-1 rounded-full bg-white"></div>
+        <div id="storyBar2" class="h-1 rounded-full bg-white/30"></div>
+        <div id="storyBar3" class="h-1 rounded-full bg-white/30"></div>
+      </div>
+      <!-- Header -->
+      <div class="p-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-dusty-500 text-white flex items-center justify-center font-pageant font-bold text-xs">R✦S</div>
+          <div>
+            <p id="storyAccountName" class="text-xs font-bold">@ragein_seoul.official</p>
+            <p class="text-[10px] text-dusty-200">RAGEIN SEOUL Studio Story</p>
+          </div>
+        </div>
+        <button onclick="closeModal('igStoryModal')" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <!-- Slide Content -->
+      <div class="relative aspect-[9/12] bg-dusty-900">
+        <img id="storySlideImg" src="" alt="Story" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/20 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 space-y-3">
+          <span id="storySlideBadge" class="inline-block px-3 py-1 rounded-full bg-dusty-500 text-white text-[10px] font-bold tracking-widest uppercase">
+            RATE CARD
+          </span>
+          <h4 id="storySlideTitle" class="font-editorial-tracked text-xl font-bold uppercase leading-snug"></h4>
+          <p id="storySlideDesc" class="text-xs text-dusty-100 leading-relaxed"></p>
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="nextIgStorySlide()" class="flex-1 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-xs font-bold">
+              ถัดไป / Next ➔
+            </button>
+            <a id="storyIgDirectLink" href="https://instagram.com/ragein_seoul.official" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-dusty-500 hover:bg-dusty-600 text-center text-xs font-bold">
+              เปิด Instagram ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Owner Studio Login Modal -->
+  <div id="ownerLoginModal" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-dusty-200 relative">
+      <button onclick="closeModal('ownerLoginModal')" class="absolute top-5 right-5 p-2 rounded-full bg-cream-100 text-ink-500 hover:text-ink-900">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-dusty-100 text-dusty-600 flex items-center justify-center mb-4">
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-xl font-bold text-ink-900">Owner Studio Login</h3>
+      <p class="text-xs text-ink-500 mt-1">
+        เข้าสู่ระบบสำหรับเจ้าของร้าน RAGEIN SEOUL เพื่อแก้ไขรายการบริการ ราคา รูปภาพ Before/After และคอลเลกชัน
+      </p>
+
+      <form onsubmit="submitOwnerLogin(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1">อีเมลเจ้าของร้าน / Owner Email</label>
+          <input type="email" id="loginEmailInput" required placeholder="กรอกอีเมลเจ้าของร้าน" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-dusty-200 text-sm focus:outline-none focus:border-dusty-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1">รหัสผ่าน / Password</label>
+          <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-dusty-200 text-sm focus:outline-none focus:border-dusty-500" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-sm shadow-soft transition">
+          ปลดล็อกโหมดเจ้าของร้าน / Unlock Studio Mode
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Service Add/Edit Modal -->
+  <div id="serviceEditorModal" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-[28px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-dusty-200 relative my-8">
+      <button onclick="closeModal('serviceEditorModal')" class="absolute top-5 right-5 p-2 rounded-full bg-cream-100 text-ink-500 hover:text-ink-900">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 id="serviceModalTitle" class="text-xl font-bold text-ink-900 mb-4">แก้ไขบริการ / Edit Service</h3>
+
+      <form onsubmit="saveServiceEditor(event)" class="space-y-4">
+        <input type="hidden" id="editServiceId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">ชื่อบริการ (ภาษาไทย) *</label>
+            <input type="text" id="editServiceNameTh" required placeholder="เช่น รีทัชรูป" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Service Name (English) *</label>
+            <input type="text" id="editServiceNameEn" required placeholder="e.g. Photo Retouching" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">ราคาต่ำสุด (THB) *</label>
+            <input type="number" id="editServiceMinPrice" required min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">ราคาสูงสุด (THB) *</label>
+            <input type="number" id="editServiceMaxPrice" required min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">คำอธิบายสั้น (ไทย)</label>
+            <input type="text" id="editServiceDescTh" placeholder="ปรับผิวใส เก็บรายละเอียด" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Short Description (EN)</label>
+            <input type="text" id="editServiceDescEn" placeholder="Glass skin & detail polish" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-dusty-50 border border-dusty-200 space-y-2.5">
+          <label class="block text-xs font-bold text-dusty-800">รูปภาพบริการ (อัปโหลดจากเครื่อง หรือ ใส่ลิงก์ URL)</label>
+          <input type="text" id="editServiceImgUrl" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+          <div class="flex items-center justify-between gap-2">
+            <label class="px-3 py-2 rounded-xl bg-dusty-600 text-white text-xs font-semibold cursor-pointer hover:bg-dusty-700 transition inline-flex items-center gap-1.5">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+              <span>อัปโหลดรูปจากเครื่อง</span>
+              <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'editServiceImgUrl', 'serviceImgPreview')" class="hidden" />
+            </label>
+            <img id="serviceImgPreview" src="" alt="Preview" class="w-12 h-12 rounded-xl object-cover border border-dusty-200 bg-white" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-sm transition">
+          บันทึกข้อมูลบริการ / Save Service
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Before / After Case Add/Edit Modal -->
+  <div id="beforeAfterEditorModal" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-[28px] max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-dusty-200 relative my-8">
+      <button onclick="closeModal('beforeAfterEditorModal')" class="absolute top-5 right-5 p-2 rounded-full bg-cream-100 text-ink-500 hover:text-ink-900">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 id="baModalTitle" class="text-xl font-bold text-ink-900 mb-4">แก้ไขเคส Before / After</h3>
+
+      <form onsubmit="saveBeforeAfterEditor(event)" class="space-y-4">
+        <input type="hidden" id="editBaId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">ชื่อเคส (ภาษาไทย) *</label>
+            <input type="text" id="editBaTitleTh" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Case Title (English) *</label>
+            <input type="text" id="editBaTitleEn" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1">ป้ายบริการ / Service Tag (TH + EN)</label>
+          <input type="text" id="editBaTag" required placeholder="เช่น รีทัชผิว + ทำหน้า / Skin & Face Sculpt" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">คำอธิบายเคส (ภาษาไทย)</label>
+            <textarea id="editBaDescTh" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-100 border border-dusty-200 text-xs"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Case Description (English)</label>
+            <textarea id="editBaDescEn" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-100 border border-dusty-200 text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-2xl bg-dusty-50 border border-dusty-200 space-y-2">
+            <label class="block text-xs font-bold text-dusty-800">รูปฝั่ง BEFORE (ก่อนทำ)</label>
+            <input type="text" id="editBaBeforeUrl" placeholder="URL รูป Before" class="w-full px-3 py-1.5 rounded-xl bg-white border border-dusty-200 text-xs" />
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-2.5 py-1.5 rounded-xl bg-dusty-600 text-white text-[11px] font-semibold cursor-pointer hover:bg-dusty-700">
+                อัปโหลด Before
+                <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'editBaBeforeUrl', 'baBeforePreview')" class="hidden" />
+              </label>
+              <img id="baBeforePreview" src="" alt="Before Preview" class="w-11 h-11 rounded-xl object-cover border border-dusty-200 bg-white" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-dusty-50 border border-dusty-200 space-y-2">
+            <label class="block text-xs font-bold text-dusty-800">รูปฝั่ง AFTER (หลังทำ)</label>
+            <input type="text" id="editBaAfterUrl" placeholder="URL รูป After" class="w-full px-3 py-1.5 rounded-xl bg-white border border-dusty-200 text-xs" />
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-2.5 py-1.5 rounded-xl bg-dusty-600 text-white text-[11px] font-semibold cursor-pointer hover:bg-dusty-700">
+                อัปโหลด After
+                <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'editBaAfterUrl', 'baAfterPreview')" class="hidden" />
+              </label>
+              <img id="baAfterPreview" src="" alt="After Preview" class="w-11 h-11 rounded-xl object-cover border border-dusty-200 bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-sm transition">
+          บันทึกเคส Before / After
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Collection & Model Lookbook Add/Edit Modal -->
+  <div id="collectionEditorModal" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-[28px] max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-dusty-200 relative my-8">
+      <button onclick="closeModal('collectionEditorModal')" class="absolute top-5 right-5 p-2 rounded-full bg-cream-100 text-ink-500 hover:text-ink-900">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 id="colModalTitle" class="text-xl font-bold text-ink-900 mb-4">แก้ไขคอลเลกชัน / นางแบบ</h3>
+
+      <form onsubmit="saveCollectionEditor(event)" class="space-y-4">
+        <input type="hidden" id="editColId" />
+
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1">ประเภทการ์ด / Category *</label>
+          <select id="editColCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm">
+            <option value="collection">คอลเลกชันพิเศษ / Collection</option>
+            <option value="model">ภาพนางแบบ / Model Muse</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">ชื่อ (ภาษาไทย) *</label>
+            <input type="text" id="editColTitleTh" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Title (English) *</label>
+            <input type="text" id="editColTitleEn" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">ป้ายบริการ (ภาษาไทย) *</label>
+            <input type="text" id="editColTagTh" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Service Tag (English) *</label>
+            <input type="text" id="editColTagEn" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">คำอธิบาย (ภาษาไทย)</label>
+            <textarea id="editColDescTh" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-100 border border-dusty-200 text-xs"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Description (English)</label>
+            <textarea id="editColDescEn" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-100 border border-dusty-200 text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-dusty-50 border border-dusty-200 space-y-2.5">
+          <label class="block text-xs font-bold text-dusty-800">รูปภาพคอลเลกชัน / ภาพนางแบบ (URL หรืออัปโหลดจากเครื่อง)</label>
+          <input type="text" id="editColImgUrl" required placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+          <div class="flex items-center justify-between gap-2">
+            <label class="px-3 py-2 rounded-xl bg-dusty-600 text-white text-xs font-semibold cursor-pointer hover:bg-dusty-700 transition inline-flex items-center gap-1.5">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+              <span>อัปโหลดรูปจากเครื่อง</span>
+              <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'editColImgUrl', 'colImgPreview')" class="hidden" />
+            </label>
+            <img id="colImgPreview" src="" alt="Preview" class="w-12 h-12 rounded-xl object-cover border border-dusty-200 bg-white" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-sm transition">
+          บันทึกคอลเลกชัน / นางแบบ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Owner Email & Password Change Modal -->
+  <div id="passwordChangeModal" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-md w-full p-6 sm:p-7 shadow-2xl border border-dusty-200 relative">
+      <button onclick="closeModal('passwordChangeModal')" class="absolute top-5 right-5 p-2 rounded-full bg-cream-100 text-ink-500 hover:text-ink-900">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 class="text-xl font-bold text-ink-900 mb-1">เปลี่ยนอีเมลและรหัสผ่านเจ้าของร้าน</h3>
+      <p class="text-xs text-ink-500 mb-4">อัปเดตข้อมูลเข้าสู่ระบบเฉพาะสำหรับเจ้าของร้าน RAGEIN SEOUL</p>
+
+      <form onsubmit="saveOwnerCredentials(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1">อีเมลใหม่ / New Owner Email</label>
+          <input type="email" id="newOwnerEmail" required class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1">รหัสผ่านใหม่ / New Password</label>
+          <input type="text" id="newOwnerPass" required class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-sm transition">
+          บันทึกข้อมูลเข้าสู่ระบบใหม่
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Owner Logo Editor Modal -->
+  <div id="logoEditorModal" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-[28px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-dusty-200 relative my-8">
+      <button onclick="closeModal('logoEditorModal')" class="absolute top-5 right-5 p-2 rounded-full bg-cream-100 text-ink-500 hover:text-ink-900">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 class="text-xl font-bold text-ink-900 mb-1">แก้ไขโลโก้และชื่อแบรนด์ / Edit Brand Logo</h3>
+      <p class="text-xs text-ink-500 mb-4">อัปโหลดรูปโลโก้จากเครื่อง ใส่ลิงก์ URL หรือเปลี่ยนสัญลักษณ์/ชื่อแบรนด์ของร้าน</p>
+
+      <form onsubmit="saveLogoEditor(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">ชื่อแบรนด์หลัก / Brand Name *</label>
+            <input type="text" id="editBrandName" required placeholder="RAGEIN ✦ SEOUL" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">สัญลักษณ์โลโก้ (กรณีไม่ใช้รูป)</label>
+            <input type="text" id="editBrandSymbol" maxlength="4" placeholder="✦" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ink-700 mb-1">ข้อความรองใต้โลโก้ / Subtitle</label>
+          <input type="text" id="editBrandSubtitle" placeholder="Seoul Atelier • Retouch & Couture" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-dusty-200 text-sm" />
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-dusty-50 border border-dusty-200 space-y-2.5">
+          <label class="block text-xs font-bold text-dusty-800">รูปภาพโลโก้ (เว้นว่างได้หากต้องการใช้สัญลักษณ์)</label>
+          <input type="text" id="editBrandLogoUrl" oninput="updateLogoModalPreview()" placeholder="https://... หรืออัปโหลดรูปด้านล่าง" class="w-full px-3.5 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <label class="px-3 py-2 rounded-xl bg-dusty-600 text-white text-xs font-semibold cursor-pointer hover:bg-dusty-700 transition inline-flex items-center gap-1.5">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>อัปโหลดโลโก้</span>
+                <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="clearBrandLogoImage()" class="px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs font-semibold text-ink-700 hover:bg-dusty-50">
+                ใช้สัญลักษณ์แทน
+              </button>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-dusty-500 to-dusty-800 text-white flex items-center justify-center overflow-hidden border border-dusty-200">
+              <img id="logoModalPreviewImg" src="" alt="Logo Preview" class="hidden w-full h-full object-cover" />
+              <span id="logoModalPreviewSymbol" class="font-pageant text-lg font-extrabold">✦</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-sm transition">
+          บันทึกโลโก้ / Save Logo
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Owner Floating 3 Cards Editor Modal -->
+  <div id="floatingPhonesModal" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-[28px] max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-dusty-200 relative my-8">
+      <button onclick="closeModal('floatingPhonesModal')" class="absolute top-5 right-5 p-2 rounded-full bg-cream-100 text-ink-500 hover:text-ink-900">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 class="text-xl font-bold text-ink-900 mb-1">แก้ไข 3 การ์ดที่ลอยอยู่บนหน้าจอ / Edit 3 Floating Cards</h3>
+      <p class="text-xs text-ink-500 mb-5">ปรับแต่งข้อความและรูปภาพของการ์ดลอยทั้ง 3 ใบในส่วน Hero ได้ทันที</p>
+
+      <form onsubmit="saveFloatingPhonesEditor(event)" class="space-y-4 max-h-[72vh] overflow-y-auto pr-1">
+        <!-- Card 1 -->
+        <div class="p-4 rounded-2xl bg-cream-100 border border-dusty-200 space-y-3">
+          <p class="text-xs font-bold text-dusty-800 uppercase tracking-wider">การ์ดที่ 1 (ซ้ายล่าง / Queue Pass Card)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">หัวข้อบน</label>
+              <input type="text" id="editPhone1Header" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ป้ายมุมขวา</label>
+              <input type="text" id="editPhone1Pill" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ข้อความอธิบาย</label>
+              <input type="text" id="editPhone1Subtext" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-ink-700 mb-1">รายการย่อย 4 บรรทัด (รูปแบบ ชื่อ=ราคา คั่นด้วยเครื่องหมาย | )</label>
+            <input type="text" id="editPhone1Rates" required placeholder="รีทัชรูป=100-390฿ | ทำหน้า=100-200฿ | แต่งหน้า=25-30฿ | วาดชุดราตรี=300฿" class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-4 rounded-2xl bg-dusty-50 border border-dusty-200 space-y-3">
+          <p class="text-xs font-bold text-dusty-800 uppercase tracking-wider">การ์ดที่ 2 (ตรงกลางหลัก / Center Editorial Card)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ชื่อแบรนด์ด้านบน</label>
+              <input type="text" id="editPhone2TopBrand" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ป้ายหัวเรื่องเล็ก</label>
+              <input type="text" id="editPhone2Kicker" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ข้อความหลัก</label>
+              <input type="text" id="editPhone2Headline" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ข้อความปุ่มจอง</label>
+              <input type="text" id="editPhone2CtaText" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold text-ink-700">รูปภาพการ์ดที่ 2 (URL หรืออัปโหลด)</label>
+            <input type="text" id="editPhone2Image" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-3 py-1.5 rounded-xl bg-dusty-600 text-white text-xs font-semibold cursor-pointer hover:bg-dusty-700 inline-flex items-center gap-1.5">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>อัปโหลดรูปการ์ด 2</span>
+                <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'editPhone2Image', 'phone2ModalPreview')" class="hidden" />
+              </label>
+              <img id="phone2ModalPreview" src="" alt="Preview 2" class="w-11 h-11 rounded-xl object-cover border border-dusty-200 bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-4 rounded-2xl bg-cream-100 border border-dusty-200 space-y-3">
+          <p class="text-xs font-bold text-dusty-800 uppercase tracking-wider">การ์ดที่ 3 (ขวาบน / Right Showcase Card)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">อักษรอวตาร์</label>
+              <input type="text" id="editPhone3Avatar" maxlength="2" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ชื่อ IG / หัวข้อย่อย</label>
+              <input type="text" id="editPhone3Handle" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">หมวดหมู่ย่อย</label>
+              <input type="text" id="editPhone3Subtitle" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ชื่อบนการ์ดรูป</label>
+              <input type="text" id="editPhone3CardTitle" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-ink-700 mb-1">ราคา / เครดิต</label>
+              <input type="text" id="editPhone3CardPrice" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold text-ink-700">รูปภาพการ์ดที่ 3 (URL หรืออัปโหลด)</label>
+            <input type="text" id="editPhone3Image" required class="w-full px-3 py-2 rounded-xl bg-white border border-dusty-200 text-xs" />
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-3 py-1.5 rounded-xl bg-dusty-600 text-white text-xs font-semibold cursor-pointer hover:bg-dusty-700 inline-flex items-center gap-1.5">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>อัปโหลดรูปการ์ด 3</span>
+                <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'editPhone3Image', 'phone3ModalPreview')" class="hidden" />
+              </label>
+              <img id="phone3ModalPreview" src="" alt="Preview 3" class="w-11 h-11 rounded-xl object-cover border border-dusty-200 bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-dusty-600 hover:bg-dusty-700 text-white font-bold text-sm transition">
+          บันทึกการแก้ไข 3 การ์ดที่ลอยอยู่
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 pointer-events-none transform translate-y-10 opacity-0 transition-all duration-300">
+    <div class="bg-ink-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-dusty-500/30 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="text-dusty-300">✦</span>
+      <span id="toastMessage">ดำเนินการสำเร็จ</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ==================== DEFAULT STUDIO DATA ====================
+    const STORAGE_KEY = 'ragein_seoul_studio_v1';
+
+    const DEFAULT_STATE = {
+      ownerAuth: {
+        email: 'owner@ragein-seoul.com',
+        password: 'ragein2026'
+      },
+      brand: {
+        name: 'RAGEIN ✦ SEOUL',
+        symbol: '✦',
+        subtitle: 'Seoul Atelier • Retouch & Couture',
+        logoImage: ''
+      },
+      floatingPhones: {
+        phone1Header: 'QUEUE PASS',
+        phone1Pill: '5 SLOTS',
+        phone1Subtext: 'จำกัดรอบละ 5 คิวเท่านั้น',
+        phone1Rates: [
+          { label: 'รีทัชรูป', value: '100-390฿' },
+          { label: 'ทำหน้า', value: '100-200฿' },
+          { label: 'แต่งหน้า', value: '25-30฿' },
+          { label: 'วาดชุดราตรี', value: '300฿' }
+        ],
+        phone2TopBrand: 'RAGEIN ✦ SEOUL',
+        phone2Kicker: 'SIGNATURE RETOUCH',
+        phone2Headline: 'ผิวใสฉ่ำวาว + ปรับรูปหน้าละมุน',
+        phone2CtaText: 'จองคิวเลย ✦',
+        phone2Image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85',
+        phone3Avatar: 'R',
+        phone3Handle: 'ragein_seoul.official',
+        phone3Subtitle: 'Couture Gown Art',
+        phone3CardTitle: 'วาดชุดราตรี / Gown Art',
+        phone3CardPrice: '300 THB • @ragein_nn',
+        phone3Image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80'
+      },
+      batchNumber: 1,
+      slots: [
+        { slotNo: 1, status: 'available', clientName: '', clientIG: '', serviceSummary: '', passCode: '' },
+        { slotNo: 2, status: 'available', clientName: '', clientIG: '', serviceSummary: '', passCode: '' },
+        { slotNo: 3, status: 'available', clientName: '', clientIG: '', serviceSummary: '', passCode: '' },
+        { slotNo: 4, status: 'available', clientName: '', clientIG: '', serviceSummary: '', passCode: '' },
+        { slotNo: 5, status: 'available', clientName: '', clientIG: '', serviceSummary: '', passCode: '' }
+      ],
+      services: [
+        {
+          id: 'srv-1',
+          nameTh: 'รีทัชรูป',
+          nameEn: 'Photo Retouching',
+          minPrice: 100,
+          maxPrice: 390,
+          descTh: 'ปรับผิวเนียนใสสไตล์เกาหลี เก็บรายละเอียดแสงเงาและองค์ประกอบภาพ',
+          descEn: 'Korean glass-skin retouching, tone balancing & refined lighting.',
+          image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'srv-2',
+          nameTh: 'ทำหน้า',
+          nameEn: 'Face Sculpt & Reshaping',
+          minPrice: 100,
+          maxPrice: 200,
+          descTh: 'ปรับสัดส่วนใบหน้าเรียวละมุน คาง กรอบหน้า และความสมมาตรอย่างเป็นธรรมชาติ',
+          descEn: 'Natural facial contour refinement, symmetry & soft idol proportions.',
+          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'srv-3',
+          nameTh: 'แต่งหน้า',
+          nameEn: 'Digital Makeup Styling',
+          minPrice: 25,
+          maxPrice: 30,
+          descTh: 'เติมเมคอัพโทนเกาหลีละมุน ปัดแก้ม ลิปฉ่ำวาว และขนตาฟุ้งธรรมชาติ',
+          descEn: 'Soft Korean editorial blush, glossy lip tint & wispy lashes.',
+          image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'srv-4',
+          nameTh: 'วาดชุดราตรี',
+          nameEn: 'Evening Gown Painting',
+          minPrice: 300,
+          maxPrice: 300,
+          descTh: 'วาดชุดราตรีหรูหราพริ้วไหวเสมือนจริง พร้อมเก็บแสงเงาผ้าซาตินและกลิตเตอร์',
+          descEn: 'Bespoke digital evening gown illustration with satin folds & shimmer.',
+          image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80'
+        }
+      ],
+      beforeAfterCases: [
+        {
+          id: 'ba-1',
+          titleTh: 'เคสรีทัชผิวใส + ปรับโครงหน้าเกาหลี',
+          titleEn: 'Seoul Glass Skin & Soft Face Sculpt',
+          tag: 'รีทัชรูป + ทำหน้า / Retouch & Face Sculpt',
+          descTh: 'ปรับผิวกระจ่างใสอมชมพู ลดเงาใต้ตา และปรับกรอบหน้าให้ละมุนขึ้นโดยยังคงผิวธรรมชาติ',
+          descEn: 'Luminous Korean skin tone, gentle under-eye smoothing & natural jawline refinement.',
+          beforeImg: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80',
+          afterImg: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=85'
+        },
+        {
+          id: 'ba-2',
+          titleTh: 'เคสแต่งหน้าโทนพีช + วาดชุดราตรีออกงาน',
+          titleEn: 'Peach Digital Makeup & Custom Evening Gown',
+          tag: 'แต่งหน้า + วาดชุดราตรี / Makeup & Gown Art',
+          descTh: 'เปลี่ยนลุคภาพถ่ายธรรมดาให้เป็นชุดราตรีหรูหราพร้อมเมคอัพฉ่ำวาวสไตล์ไอดอลโซล',
+          descEn: 'Transformed casual portrait with bespoke silk evening dress & glossy Seoul makeup.',
+          beforeImg: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
+          afterImg: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85'
+        }
+      ],
+      collections: [
+        {
+          id: 'col-1',
+          category: 'collection',
+          titleTh: 'คอลเลกชันเจ้าหญิงแสงจันทร์โซล',
+          titleEn: 'Seoul Moonlight Couture Collection',
+          tagTh: 'วาดชุดราตรี + รีทัชผิว',
+          tagEn: 'Evening Gown + Skin Retouch',
+          descTh: 'งานวาดชุดราตรีโทนฟ้าหม่นและเงินมุก ผสานการรีทัชผิวฉ่ำวาวระดับนิตยสาร',
+          descEn: 'Dusty sky-blue & pearl digital gown painting paired with editorial glass-skin retouch.',
+          image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85'
+        },
+        {
+          id: 'col-2',
+          category: 'model',
+          titleTh: 'นางแบบลุคใสสไตล์ฮันนัมดง (Model: Mina)',
+          titleEn: 'Hannam-dong Pure Muse (Model: Mina)',
+          tagTh: 'ทำหน้า + แต่งหน้าเกาหลี',
+          tagEn: 'Face Sculpt + Digital Makeup',
+          descTh: 'ปรับสัดส่วนใบหน้าให้ดูอ่อนเยาว์และเติมเมคอัพโทนกุหลาบอ่อนแบบธรรมชาติ',
+          descEn: 'Subtle facial symmetry enhancement with soft rose-tinted Korean makeup.',
+          image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85'
+        },
+        {
+          id: 'col-3',
+          category: 'model',
+          titleTh: 'นางแบบลุคหรูหราค่ำคืน (Model: Sora)',
+          titleEn: 'Cheongdam Evening Muse (Model: Sora)',
+          tagTh: 'รีทัชเต็มรูปแบบ + วาดชุด',
+          tagEn: 'Full Editorial + Gown Art',
+          descTh: 'งานรีทัชแสงสตูดิโอเกาหลี พร้อมวาดดีเทลผ้าพลิ้วและเครื่องประดับประกายแสง',
+          descEn: 'Studio lighting enhancement with flowing silk gown illustration and sparkle.',
+          image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85'
+        }
+      ]
+    };
+
+    // ==================== STATE MANAGEMENT ====================
+    let appState = loadStudioState();
+    let isOwnerLoggedIn = false;
+    let activeCollectionFilter = 'all';
+    let calcSelectedIds = ['srv-1'];
+    let calcQty = 1;
+    let latestQueuePassText = '';
+    let sparklesEnabled = true;
+    let currentLightboxItem = null;
+    let selectedAuraPresetKey = 'glass';
+    let auraIntensity = 75;
+    let currentStoryType = 'studio';
+    let currentStoryIdx = 0;
+
+    const AURA_PRESETS = {
+      glass: {
+        badge: 'SEOUL GLASS SKIN',
+        recText: 'รีทัชรูป (Photo Retouching) • 100-390 THB',
+        serviceIds: ['srv-1'],
+        toneOption: 'Seoul Glass Skin (ผิวใสฉ่ำวาวธรรมชาติ)',
+        filterBase: (pct) => `brightness(${1 + 0.08 * pct}) contrast(${1 - 0.04 * pct}) saturate(${1 + 0.14 * pct})`,
+        tint: (pct) => `rgba(169, 204, 214, ${(0.14 * pct).toFixed(2)})`
+      },
+      pageant: {
+        badge: 'MISS UNIVERSE STAGE GLOW',
+        recText: 'รีทัชรูป + ทำหน้า (Retouch & Face Sculpt) • 200-590 THB',
+        serviceIds: ['srv-1', 'srv-2'],
+        toneOption: 'Miss Universe Stage Glow (ออร่าเวทีนางงาม)',
+        filterBase: (pct) => `brightness(${1 + 0.11 * pct}) contrast(${1 + 0.08 * pct}) saturate(${1 + 0.22 * pct})`,
+        tint: (pct) => `rgba(123, 167, 183, ${(0.18 * pct).toFixed(2)})`
+      },
+      peach: {
+        badge: 'SOFT KOREAN PEACH',
+        recText: 'แต่งหน้า (Digital Makeup) • 25-30 THB',
+        serviceIds: ['srv-3'],
+        toneOption: 'Soft Pastel Editorial (คลีนละมุนนิตยสาร)',
+        filterBase: (pct) => `brightness(${1 + 0.06 * pct}) saturate(${1 + 0.28 * pct}) hue-rotate(${(-6 * pct).toFixed(1)}deg)`,
+        tint: (pct) => `rgba(255, 214, 205, ${(0.2 * pct).toFixed(2)})`
+      },
+      royal: {
+        badge: 'ROYAL EVENING COUTURE',
+        recText: 'วาดชุดราตรี (Evening Gown Painting) • 300 THB',
+        serviceIds: ['srv-4'],
+        toneOption: 'Glam Evening & Gown (หรูหราออกงาน/วาดชุด)',
+        filterBase: (pct) => `brightness(${1 + 0.05 * pct}) contrast(${1 + 0.1 * pct}) saturate(${1 + 0.12 * pct})`,
+        tint: (pct) => `rgba(71, 114, 130, ${(0.16 * pct).toFixed(2)})`
+      }
+    };
+
+    const IG_STORIES = {
+      studio: [
+        {
+          account: '@ragein_seoul.official',
+          url: 'https://instagram.com/ragein_seoul.official',
+          badge: 'OFFICIAL STUDIO RATE',
+          title: 'RETOUCH & GOWN ATELIER',
+          desc: 'รีทัชรูป 100-390฿ • ทำหน้า 100-200฿ • แต่งหน้า 25-30฿ • วาดชุดราตรี 300฿',
+          img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85'
+        },
+        {
+          account: '@ragein_seoul.official',
+          url: 'https://instagram.com/ragein_seoul.official',
+          badge: 'KOREAN CLEAN AESTHETIC',
+          title: 'DUSTY SKY & PEARL GLOW',
+          desc: 'งานรีทัชสไตล์เกาหลีคลีนละมุน เก็บทุกรายละเอียดแสงเงาและผิวใสฉ่ำวาว',
+          img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85'
+        },
+        {
+          account: '@ragein_seoul.official',
+          url: 'https://instagram.com/ragein_seoul.official',
+          badge: '5 SLOTS PER BATCH',
+          title: 'RESERVE YOUR BATCH SLOT',
+          desc: 'จองคิวผ่านหน้าเว็บ รับรหัสคิวดิจิทัลแล้วกดส่งแจ้งเตือนเข้า DM ร้านได้ทันที',
+          img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85'
+        }
+      ],
+      owner: [
+        {
+          account: '@ragein_nn',
+          url: 'https://instagram.com/ragein_nn',
+          badge: 'OWNER & LEAD ARTIST',
+          title: 'HELLO FROM @RAGEIN_NN',
+          desc: 'ดูแลงานรีทัชและวาดชุดราตรีด้วยตัวเองทุกคิว เพื่อให้ลูกค้าได้รับภาพที่สวยสมบูรณ์แบบที่สุดค่ะ ✦',
+          img: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85'
+        },
+        {
+          account: '@ragein_nn',
+          url: 'https://instagram.com/ragein_nn',
+          badge: 'DIRECT DM CONTACT',
+          title: 'TALK WITH THE ARTIST',
+          desc: 'มีบรีฟพิเศษหรือต้องการปรึกษาโทนภาพ ทักแชท IG เจ้าของร้าน @ragein_nn ได้เลยค่ะ',
+          img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85'
+        }
+      ]
+    };
+
+    function loadStudioState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return { ...DEFAULT_STATE, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state, using defaults.', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveStudioState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('พื้นที่จัดเก็บเต็ม กรุณาลดขนาดรูปภาพที่อัปโหลด');
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedVibe = localStorage.getItem('ragein_seoul_font_vibe') || 'geometric';
+      setFontVibe(savedVibe, false);
+      renderAll();
+      updateAuraMirrorVisuals();
+      initInteractiveCursorAndTilt();
+      lucide.createIcons();
+    });
+
+    function renderAll() {
+      renderBrandLogo();
+      renderFloatingPhones();
+      renderQueueSection();
+      renderServicesSection();
+      renderBudgetCalculator();
+      renderBeforeAfterSection();
+      renderCollectionsSection();
+      renderBookingServiceOptions();
+      updateAdminVisibility();
+      bindTiltCards();
+      lucide.createIcons();
+    }
+
+    // ==================== BRAND LOGO & FLOATING 3 CARDS ====================
+    function renderBrandLogo() {
+      const brand = { ...DEFAULT_STATE.brand, ...(appState.brand || {}) };
+      const logoImg = document.getElementById('brandLogoImg');
+      const logoSymbol = document.getElementById('brandLogoSymbol');
+      const nameEl = document.getElementById('brandNameDisplay');
+      const subEl = document.getElementById('brandSubtitleDisplay');
+
+      if (logoImg && logoSymbol) {
+        if (brand.logoImage && brand.logoImage.trim()) {
+          logoImg.src = brand.logoImage.trim();
+          logoImg.classList.remove('hidden');
+          logoSymbol.classList.add('hidden');
+        } else {
+          logoImg.classList.add('hidden');
+          logoSymbol.classList.remove('hidden');
+          logoSymbol.textContent = brand.symbol || '✦';
+        }
+      }
+
+      if (nameEl) {
+        const cleanName = String(brand.name || 'RAGEIN ✦ SEOUL');
+        if (cleanName.includes('✦')) {
+          const parts = cleanName.split('✦');
+          nameEl.innerHTML = `${escapeHtml(parts[0].trim())} <span class="text-dusty-500">✦</span> ${escapeHtml(parts.slice(1).join('✦').trim())}`;
+        } else {
+          nameEl.textContent = cleanName;
+        }
+      }
+
+      if (subEl) {
+        subEl.textContent = brand.subtitle || 'Seoul Atelier • Retouch & Couture';
+      }
+    }
+
+    function openLogoEditorModal() {
+      if (!isOwnerLoggedIn) return;
+      const brand = { ...DEFAULT_STATE.brand, ...(appState.brand || {}) };
+      document.getElementById('editBrandName').value = brand.name || '';
+      document.getElementById('editBrandSymbol').value = brand.symbol || '✦';
+      document.getElementById('editBrandSubtitle').value = brand.subtitle || '';
+      document.getElementById('editBrandLogoUrl').value = brand.logoImage || '';
+      updateLogoModalPreview();
+      openModal('logoEditorModal');
+    }
+
+    function updateLogoModalPreview() {
+      const url = document.getElementById('editBrandLogoUrl').value.trim();
+      const sym = document.getElementById('editBrandSymbol').value.trim() || '✦';
+      const img = document.getElementById('logoModalPreviewImg');
+      const span = document.getElementById('logoModalPreviewSymbol');
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden');
+        span.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        span.classList.remove('hidden');
+        span.textContent = sym;
+      }
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_SIZE = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > MAX_SIZE) {
+            h = Math.round((h * MAX_SIZE) / w);
+            w = MAX_SIZE;
+          } else if (h >= w && h > MAX_SIZE) {
+            w = Math.round((w * MAX_SIZE) / h);
+            h = MAX_SIZE;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          document.getElementById('editBrandLogoUrl').value = canvas.toDataURL('image/png', 0.9);
+          updateLogoModalPreview();
+          showToast('อัปโหลดรูปโลโก้เรียบร้อยแล้ว');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearBrandLogoImage() {
+      document.getElementById('editBrandLogoUrl').value = '';
+      updateLogoModalPreview();
+    }
+
+    function saveLogoEditor(event) {
+      event.preventDefault();
+      if (!isOwnerLoggedIn) return;
+      appState.brand = {
+        name: document.getElementById('editBrandName').value.trim() || 'RAGEIN ✦ SEOUL',
+        symbol: document.getElementById('editBrandSymbol').value.trim() || '✦',
+        subtitle: document.getElementById('editBrandSubtitle').value.trim() || 'Seoul Atelier • Retouch & Couture',
+        logoImage: document.getElementById('editBrandLogoUrl').value.trim()
+      };
+      saveStudioState();
+      closeModal('logoEditorModal');
+      renderBrandLogo();
+      showToast('บันทึกโลโก้และชื่อแบรนด์เรียบร้อยแล้ว ✦');
+    }
+
+    function renderFloatingPhones() {
+      const p = { ...DEFAULT_STATE.floatingPhones, ...(appState.floatingPhones || {}) };
+
+      const p1Header = document.getElementById('phone1HeaderLabel');
+      const p1Pill = document.getElementById('phone1PillLabel');
+      const p1Sub = document.getElementById('phone1Subtext');
+      const p1Rates = document.getElementById('phone1RateRows');
+      if (p1Header) p1Header.textContent = p.phone1Header;
+      if (p1Pill) p1Pill.textContent = p.phone1Pill;
+      if (p1Sub) p1Sub.textContent = p.phone1Subtext;
+      if (p1Rates && Array.isArray(p.phone1Rates)) {
+        p1Rates.innerHTML = p.phone1Rates.map(row => `
+          <div class="flex justify-between"><span>${escapeHtml(row.label)}</span><span class="font-bold text-ink-800">${escapeHtml(row.value)}</span></div>
+        `).join('');
+      }
+
+      const p2Top = document.getElementById('phone2TopBrand');
+      const p2Kicker = document.getElementById('phone2Kicker');
+      const p2Head = document.getElementById('phone2Headline');
+      const p2Cta = document.getElementById('phone2CtaText');
+      const p2Img = document.getElementById('phone2Image');
+      if (p2Top) p2Top.textContent = p.phone2TopBrand;
+      if (p2Kicker) p2Kicker.textContent = p.phone2Kicker;
+      if (p2Head) p2Head.textContent = p.phone2Headline;
+      if (p2Cta) p2Cta.textContent = p.phone2CtaText;
+      if (p2Img && p.phone2Image) p2Img.src = p.phone2Image;
+
+      const p3Av = document.getElementById('phone3Avatar');
+      const p3Ha = document.getElementById('phone3Handle');
+      const p3Sub = document.getElementById('phone3Subtitle');
+      const p3Title = document.getElementById('phone3CardTitle');
+      const p3Price = document.getElementById('phone3CardPrice');
+      const p3Img = document.getElementById('phone3Image');
+      if (p3Av) p3Av.textContent = p.phone3Avatar || 'R';
+      if (p3Ha) p3Ha.textContent = p.phone3Handle;
+      if (p3Sub) p3Sub.textContent = p.phone3Subtitle;
+      if (p3Title) p3Title.textContent = p.phone3CardTitle;
+      if (p3Price) p3Price.textContent = p.phone3CardPrice;
+      if (p3Img && p.phone3Image) p3Img.src = p.phone3Image;
+    }
+
+    function openFloatingPhonesModal() {
+      if (!isOwnerLoggedIn) return;
+      const p = { ...DEFAULT_STATE.floatingPhones, ...(appState.floatingPhones || {}) };
+
+      document.getElementById('editPhone1Header').value = p.phone1Header || '';
+      document.getElementById('editPhone1Pill').value = p.phone1Pill || '';
+      document.getElementById('editPhone1Subtext').value = p.phone1Subtext || '';
+      document.getElementById('editPhone1Rates').value = (p.phone1Rates || []).map(r => `${r.label}=${r.value}`).join(' | ');
+
+      document.getElementById('editPhone2TopBrand').value = p.phone2TopBrand || '';
+      document.getElementById('editPhone2Kicker').value = p.phone2Kicker || '';
+      document.getElementById('editPhone2Headline').value = p.phone2Headline || '';
+      document.getElementById('editPhone2CtaText').value = p.phone2CtaText || '';
+      document.getElementById('editPhone2Image').value = p.phone2Image || '';
+      document.getElementById('phone2ModalPreview').src = p.phone2Image || '';
+
+      document.getElementById('editPhone3Avatar').value = p.phone3Avatar || 'R';
+      document.getElementById('editPhone3Handle').value = p.phone3Handle || '';
+      document.getElementById('editPhone3Subtitle').value = p.phone3Subtitle || '';
+      document.getElementById('editPhone3CardTitle').value = p.phone3CardTitle || '';
+      document.getElementById('editPhone3CardPrice').value = p.phone3CardPrice || '';
+      document.getElementById('editPhone3Image').value = p.phone3Image || '';
+      document.getElementById('phone3ModalPreview').src = p.phone3Image || '';
+
+      openModal('floatingPhonesModal');
+    }
+
+    function saveFloatingPhonesEditor(event) {
+      event.preventDefault();
+      if (!isOwnerLoggedIn) return;
+
+      const rawRates = document.getElementById('editPhone1Rates').value.split('|');
+      const parsedRates = rawRates.map(part => {
+        const idx = part.indexOf('=');
+        if (idx === -1) return { label: part.trim(), value: '' };
+        return {
+          label: part.slice(0, idx).trim(),
+          value: part.slice(idx + 1).trim()
+        };
+      }).filter(r => r.label);
+
+      appState.floatingPhones = {
+        phone1Header: document.getElementById('editPhone1Header').value.trim(),
+        phone1Pill: document.getElementById('editPhone1Pill').value.trim(),
+        phone1Subtext: document.getElementById('editPhone1Subtext').value.trim(),
+        phone1Rates: parsedRates.length > 0 ? parsedRates : DEFAULT_STATE.floatingPhones.phone1Rates,
+        phone2TopBrand: document.getElementById('editPhone2TopBrand').value.trim(),
+        phone2Kicker: document.getElementById('editPhone2Kicker').value.trim(),
+        phone2Headline: document.getElementById('editPhone2Headline').value.trim(),
+        phone2CtaText: document.getElementById('editPhone2CtaText').value.trim(),
+        phone2Image: document.getElementById('editPhone2Image').value.trim(),
+        phone3Avatar: document.getElementById('editPhone3Avatar').value.trim() || 'R',
+        phone3Handle: document.getElementById('editPhone3Handle').value.trim(),
+        phone3Subtitle: document.getElementById('editPhone3Subtitle').value.trim(),
+        phone3CardTitle: document.getElementById('editPhone3CardTitle').value.trim(),
+        phone3CardPrice: document.getElementById('editPhone3CardPrice').value.trim(),
+        phone3Image: document.getElementById('editPhone3Image').value.trim()
+      };
+
+      saveStudioState();
+      closeModal('floatingPhonesModal');
+      renderFloatingPhones();
+      showToast('บันทึกการแก้ไข 3 การ์ดที่ลอยอยู่เรียบร้อยแล้ว ✦');
+    }
+
+    // ==================== FONT VIBE SWITCHER & INTERACTIVE EFFECTS ====================
+    function setFontVibe(vibe, notify = true) {
+      document.body.setAttribute('data-font-vibe', vibe);
+      localStorage.setItem('ragein_seoul_font_vibe', vibe);
+
+      document.querySelectorAll('.font-vibe-btn').forEach(btn => {
+        if (btn.dataset.vibe === vibe) {
+          btn.classList.add('bg-dusty-600', 'text-white');
+          btn.classList.remove('text-dusty-700');
+        } else {
+          btn.classList.remove('bg-dusty-600', 'text-white');
+          btn.classList.add('text-dusty-700');
+        }
+      });
+
+      if (notify) {
+        const labels = {
+          geometric: 'Geometric Bold (Montserrat + Kanit/Prompt)',
+          seoul: 'Seoul Clean (Plus Jakarta + Anuphan)',
+          crown: 'Crown Serif (Cinzel + Bodoni Moda)'
+        };
+        showToast(`เปลี่ยนสไตล์ฟอนต์เป็น ${labels[vibe]} แล้ว ✦`);
+      }
+    }
+
+    function toggleSparkleEffect() {
+      sparklesEnabled = !sparklesEnabled;
+      const label = document.getElementById('sparkleStateLabel');
+      const cursor = document.getElementById('customStarCursor');
+      if (label) label.textContent = sparklesEnabled ? 'ON' : 'OFF';
+      if (cursor) cursor.style.opacity = sparklesEnabled ? '1' : '0';
+      showToast(sparklesEnabled ? 'เปิดเอฟเฟกต์ประกายดาวแล้ว ✦' : 'ปิดเอฟเฟกต์ประกายดาวชั่วคราว');
+    }
+
+    function initInteractiveCursorAndTilt() {
+      const starCursor = document.getElementById('customStarCursor');
+      let lastSparkleTime = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        if (starCursor && sparklesEnabled) {
+          starCursor.style.left = `${e.clientX}px`;
+          starCursor.style.top = `${e.clientY}px`;
+        }
+
+        const now = Date.now();
+        if (sparklesEnabled && now - lastSparkleTime > 95) {
+          lastSparkleTime = now;
+          spawnStardust(e.clientX, e.clientY, 1);
+        }
+      });
+
+      window.addEventListener('click', (e) => {
+        if (sparklesEnabled) {
+          spawnStardust(e.clientX, e.clientY, 6);
+        }
+      });
+
+      // Top Scroll Progress Bar
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        const bar = document.getElementById('scrollProgressBar');
+        if (bar) bar.style.width = `${pct}%`;
+      });
+    }
+
+    function spawnStardust(x, y, count = 1) {
+      const symbols = ['✦', '✧', '⋆', '·'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'stardust-particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const dx = (Math.random() - 0.5) * 60;
+        const dy = (Math.random() - 0.7) * 55;
+        el.style.setProperty('--dx', `${dx}px`);
+        el.style.setProperty('--dy', `${dy}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 850);
+      }
+    }
+
+    // 3D Multi-Phone Hero Parallax
+    function tiltHeroPhones(event, stage) {
+      const stack = document.getElementById('heroPhoneStack');
+      if (!stack) return;
+      const rect = stage.getBoundingClientRect();
+      const relX = (event.clientX - rect.left) / rect.width - 0.5;
+      const relY = (event.clientY - rect.top) / rect.height - 0.5;
+      stack.style.transform = `rotateY(${relX * 16}deg) rotateX(${-relY * 14}deg)`;
+    }
+
+    function resetHeroPhones() {
+      const stack = document.getElementById('heroPhoneStack');
+      if (stack) stack.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    }
+
+    // 3D Card Tilt + Spotlight Glow
+    function bindTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+          const rotY = ((x / rect.width) - 0.5) * 7;
+          const rotX = -((y / rect.height) - 0.5) * 7;
+          card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        };
+      });
+    }
+
+    // ==================== SEOUL GLAM AURA MIRROR ====================
+    function selectAuraPreset(presetKey) {
+      selectedAuraPresetKey = presetKey;
+      const preset = AURA_PRESETS[presetKey];
+      document.querySelectorAll('.aura-preset-btn').forEach(btn => {
+        if (btn.dataset.preset === presetKey) {
+          btn.className = 'aura-preset-btn text-left p-3.5 rounded-2xl border-2 border-dusty-600 bg-dusty-50 transition';
+        } else {
+          btn.className = 'aura-preset-btn text-left p-3.5 rounded-2xl border border-dusty-200 bg-white hover:bg-dusty-50/60 transition';
+        }
+      });
+      document.getElementById('activeAuraBadge').textContent = preset.badge;
+      document.getElementById('auraRecommendedText').textContent = preset.recText;
+      updateAuraMirrorVisuals();
+    }
+
+    function updateAuraIntensity(val) {
+      auraIntensity = Number(val);
+      document.getElementById('auraSliderLabel').textContent = `${auraIntensity}%`;
+      document.getElementById('auraIntensityValue').textContent = `${auraIntensity}%`;
+      updateAuraMirrorVisuals();
+    }
+
+    function updateAuraMirrorVisuals() {
+      const preset = AURA_PRESETS[selectedAuraPresetKey];
+      const pct = auraIntensity / 100;
+      const img = document.getElementById('auraMirrorImg');
+      const overlay = document.getElementById('auraTintOverlay');
+      if (img) img.style.filter = preset.filterBase(pct);
+      if (overlay) overlay.style.background = preset.tint(pct);
+    }
+
+    function handleAuraMirrorUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('auraMirrorImg').src = e.target.result;
+        showToast('อัปโหลดรูปภาพของคุณลงบน Seoul Glam Mirror เรียบร้อย ✦');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function bookSelectedAuraLook() {
+      const preset = AURA_PRESETS[selectedAuraPresetKey];
+      const checkboxes = document.querySelectorAll('input[name="bookingServiceOption"]');
+      checkboxes.forEach(cb => {
+        cb.checked = preset.serviceIds.includes(cb.value);
+      });
+      const toneSelect = document.getElementById('bookStyleTone');
+      if (toneSelect) toneSelect.value = preset.toneOption;
+      document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+      showToast(`เลือกบริการสำหรับลุค "${preset.badge}" ลงในฟอร์มจองคิวแล้ว ✦`);
+    }
+
+    // ==================== IG STORY MODAL ====================
+    function openIgStoryModal(type) {
+      currentStoryType = type;
+      currentStoryIdx = 0;
+      renderIgStorySlide();
+      openModal('igStoryModal');
+    }
+
+    function nextIgStorySlide() {
+      const list = IG_STORIES[currentStoryType];
+      currentStoryIdx = (currentStoryIdx + 1) % list.length;
+      renderIgStorySlide();
+    }
+
+    function renderIgStorySlide() {
+      const list = IG_STORIES[currentStoryType];
+      const slide = list[currentStoryIdx];
+      document.getElementById('storyAccountName').textContent = slide.account;
+      document.getElementById('storySlideImg').src = slide.img;
+      document.getElementById('storySlideBadge').textContent = slide.badge;
+      document.getElementById('storySlideTitle').textContent = slide.title;
+      document.getElementById('storySlideDesc').textContent = slide.desc;
+      document.getElementById('storyIgDirectLink').href = slide.url;
+
+      document.getElementById('storyBar2').className = currentStoryIdx >= 1 ? 'h-1 rounded-full bg-white' : 'h-1 rounded-full bg-white/30';
+      document.getElementById('storyBar3').className = currentStoryIdx >= 2 ? 'h-1 rounded-full bg-white' : 'h-1 rounded-full bg-white/30';
+    }
+
+    // ==================== LOOKBOOK LIGHTBOX MODAL ====================
+    function openLookbookLightbox(colId) {
+      const col = appState.collections.find(c => c.id === colId);
+      if (!col) return;
+      currentLightboxItem = col;
+      document.getElementById('lightboxImg').src = col.image;
+      document.getElementById('lightboxCategoryBadge').textContent =
+        col.category === 'model' ? 'MODEL MUSE • ภาพนางแบบ' : 'COLLECTION • คอลเลกชันพิเศษ';
+      document.getElementById('lightboxTitleTh').textContent = col.titleTh;
+      document.getElementById('lightboxTitleEn').textContent = col.titleEn;
+      document.getElementById('lightboxTags').textContent = `${col.tagTh} • ${col.tagEn}`;
+      document.getElementById('lightboxDescTh').textContent = col.descTh;
+      document.getElementById('lightboxDescEn').textContent = col.descEn;
+      openModal('lookbookLightboxModal');
+    }
+
+    function bookFromLookbookLightbox() {
+      if (!currentLightboxItem) return;
+      const notesEl = document.getElementById('bookNotes');
+      if (notesEl) {
+        notesEl.value = `สนใจสไตล์ลุค: ${currentLightboxItem.titleTh} (${currentLightboxItem.titleEn}) — ${currentLightboxItem.tagTh}`;
+      }
+      closeModal('lookbookLightboxModal');
+      document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+      showToast('แนบสไตล์ลุคจาก Lookbook ลงในบรีฟจองคิวเรียบร้อย ✦');
+    }
+
+    // ==================== 1. QUEUE BATCH SYSTEM (5 SLOTS / BATCH) ====================
+    function renderQueueSection() {
+      const availableCount = appState.slots.filter(s => s.status === 'available').length;
+      const isFull = availableCount === 0;
+
+      const phoneBatchLabel = document.getElementById('phoneMockBatchLabel');
+      if (phoneBatchLabel) {
+        phoneBatchLabel.textContent = isFull
+          ? `BATCH #${appState.batchNumber} FULL`
+          : `BATCH #${appState.batchNumber} (${availableCount}/5 OPEN)`;
+      }
+
+      document.getElementById('batchTitleBadge').textContent = `Batch #${appState.batchNumber}`;
+      document.getElementById('availableSlotCounter').textContent = isFull
+        ? `เต็ม 5 / 5 คิว (Full)`
+        : `ว่าง ${availableCount} / 5 คิว`;
+      document.getElementById('formBatchIndicator').textContent = `Batch #${appState.batchNumber} • ว่าง ${availableCount} คิว`;
+
+      const fullBanner = document.getElementById('batchFullBanner');
+      if (isFull) {
+        fullBanner.classList.remove('hidden');
+      } else {
+        fullBanner.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('queueSlotsGrid');
+      grid.innerHTML = appState.slots.map((slot, idx) => {
+        const isAvail = slot.status === 'available';
+        return `
+          <div class="tilt-card rounded-2xl p-4 border transition relative ${
+            isAvail
+              ? 'bg-white border-dusty-200 hover:border-dusty-400 shadow-card'
+              : 'bg-dusty-100/90 border-dusty-300'
+          }">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-bold tracking-wider uppercase ${isAvail ? 'text-dusty-600' : 'text-ink-500'}">
+                SLOT 0${slot.slotNo}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                isAvail
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-dusty-600 text-white'
+              }">
+                ${isAvail ? 'ว่าง / OPEN' : 'จองแล้ว / BOOKED'}
+              </span>
+            </div>
+
+            ${
+              isAvail
+                ? `
+                <div class="py-3 text-center space-y-1">
+                  <p class="text-sm font-bold text-ink-900">พร้อมรับงาน</p>
+                  <p class="text-[11px] text-ink-500">Available for Booking</p>
+                </div>
+                <a href="#booking-section" class="mt-2 block w-full py-2 rounded-xl bg-dusty-50 hover:bg-dusty-600 hover:text-white text-dusty-700 text-xs font-semibold text-center transition">
+                  จองคิวช่องนี้
+                </a>
+              `
+                : `
+                <div class="space-y-1 py-1">
+                  <p class="text-xs font-mono font-bold text-dusty-700">${slot.passCode}</p>
+                  <p class="text-sm font-bold text-ink-900 truncate">${escapeHtml(slot.clientName)}</p>
+                  <p class="text-[11px] text-dusty-700 font-medium truncate">${escapeHtml(slot.clientIG)}</p>
+                  <p class="text-[11px] text-ink-500 line-clamp-1">${escapeHtml(slot.serviceSummary)}</p>
+                </div>
+                ${
+                  isOwnerLoggedIn
+                    ? `<button onclick="clearSingleSlot(${idx})" class="mt-2 w-full py-1.5 rounded-xl bg-white border border-dusty-300 text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition">
+                        ล้างคิวช่องนี้ (Owner)
+                      </button>`
+                    : ''
+                }
+              `
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNextBatch() {
+      const availableCount = appState.slots.filter(s => s.status === 'available').length;
+      if (availableCount > 0 && !isOwnerLoggedIn) {
+        showToast(`รอบปัจจุบัน (Batch #${appState.batchNumber}) ยังมีคิวว่างอยู่ ${availableCount} คิวค่ะ`);
+        document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      appState.batchNumber += 1;
+      appState.slots = [1, 2, 3, 4, 5].map(num => ({
+        slotNo: num,
+        status: 'available',
+        clientName: '',
+        clientIG: '',
+        serviceSummary: '',
+        passCode: ''
+      }));
+      saveStudioState();
+      renderQueueSection();
+      bindTiltCards();
+      lucide.createIcons();
+      showToast(`เปิดรับรอบใหม่ Batch #${appState.batchNumber} เพิ่มอีก 5 คิวเรียบร้อย!`);
+    }
+
+    function clearSingleSlot(index) {
+      if (!isOwnerLoggedIn) return;
+      appState.slots[index] = {
+        slotNo: index + 1,
+        status: 'available',
+        clientName: '',
+        clientIG: '',
+        serviceSummary: '',
+        passCode: ''
+      };
+      saveStudioState();
+      renderQueueSection();
+      bindTiltCards();
+      lucide.createIcons();
+      showToast(`คืนสถานะว่างให้คิวที่ 0${index + 1} เรียบร้อย`);
+    }
+
+    // ==================== 2. SERVICES & SMART BUDGET CALCULATOR ====================
+    function formatPriceRange(min, max) {
+      if (Number(min) === Number(max)) return `${Number(min).toLocaleString()} THB`;
+      return `${Number(min).toLocaleString()} - ${Number(max).toLocaleString()} THB`;
+    }
+
+    function renderServicesSection() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = appState.services.map(srv => `
+        <div class="tilt-card bg-white rounded-[26px] overflow-hidden border border-dusty-200/90 shadow-card hover:shadow-soft transition flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-[4/3] bg-dusty-100 overflow-hidden">
+              <img
+                src="${escapeHtml(srv.image)}"
+                onerror="this.src='https://placehold.co/600x450/EBF3F5/477282?text=${encodeURIComponent(srv.nameEn)}'"
+                alt="${escapeHtml(srv.nameEn)}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-dusty-700 font-bold text-xs shadow-sm">
+                ${formatPriceRange(srv.minPrice, srv.maxPrice)}
+              </div>
+            </div>
+
+            <div class="p-5">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-dusty-500">${escapeHtml(srv.nameEn)}</p>
+              <h3 class="text-lg font-bold text-ink-900 mt-0.5">${escapeHtml(srv.nameTh)}</h3>
+              <p class="text-xs text-ink-600 mt-2 leading-relaxed">${escapeHtml(srv.descTh)}</p>
+              <p class="text-[11px] text-ink-400 mt-1 italic">${escapeHtml(srv.descEn)}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+            <button onclick="quickSelectServiceForBooking('${srv.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-dusty-100 hover:bg-dusty-600 text-dusty-800 hover:text-white text-xs font-semibold transition">
+              เลือกจองบริการนี้
+            </button>
+
+            ${
+              isOwnerLoggedIn
+                ? `
+                <button onclick="openServiceModal('${srv.id}')" title="แก้ไขบริการ" class="p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteService('${srv.id}')" title="ลบบริการ" class="p-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              `
+                : ''
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBudgetCalculator() {
+      const container = document.getElementById('calculatorServicePills');
+      calcSelectedIds = calcSelectedIds.filter(id => appState.services.some(s => s.id === id));
+
+      container.innerHTML = appState.services.map(srv => {
+        const checked = calcSelectedIds.includes(srv.id);
+        return `
+          <button type="button" onclick="toggleCalcService('${srv.id}')" class="text-left p-3.5 rounded-2xl border transition flex items-start justify-between gap-2 ${
+            checked
+              ? 'bg-dusty-100/90 border-dusty-500 shadow-sm'
+              : 'bg-white border-dusty-200 hover:bg-dusty-50/60'
+          }">
+            <div>
+              <p class="text-xs font-bold text-ink-900">${escapeHtml(srv.nameTh)}</p>
+              <p class="text-[11px] text-ink-500">${escapeHtml(srv.nameEn)}</p>
+              <p class="text-xs font-bold text-dusty-700 mt-1">${formatPriceRange(srv.minPrice, srv.maxPrice)}</p>
+            </div>
+            <div class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${
+              checked ? 'bg-dusty-600 text-white' : 'border border-dusty-300 bg-cream-100'
+            }">
+              ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      let sumMin = 0;
+      let sumMax = 0;
+      calcSelectedIds.forEach(id => {
+        const found = appState.services.find(s => s.id === id);
+        if (found) {
+          sumMin += Number(found.minPrice) * calcQty;
+          sumMax += Number(found.maxPrice) * calcQty;
+        }
+      });
+
+      document.getElementById('calcPhotoQty').textContent = calcQty;
+      document.getElementById('calcEstimatedTotal').textContent =
+        sumMin === sumMax
+          ? `${sumMin.toLocaleString()} THB`
+          : `${sumMin.toLocaleString()} - ${sumMax.toLocaleString()} THB`;
+      lucide.createIcons();
+    }
+
+    function toggleCalcService(id) {
+      if (calcSelectedIds.includes(id)) {
+        calcSelectedIds = calcSelectedIds.filter(item => item !== id);
+      } else {
+        calcSelectedIds.push(id);
+      }
+      renderBudgetCalculator();
+    }
+
+    function changeCalcQty(delta) {
+      calcQty = Math.max(1, Math.min(50, calcQty + delta));
+      renderBudgetCalculator();
+    }
+
+    function applyCalculatorToBooking() {
+      document.getElementById('bookPhotoCount').value = calcQty;
+      const checkboxes = document.querySelectorAll('input[name="bookingServiceOption"]');
+      checkboxes.forEach(cb => {
+        cb.checked = calcSelectedIds.includes(cb.value);
+      });
+      document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+      showToast('ซิงก์รายการบริการและจำนวนรูปไปยังฟอร์มจองคิวแล้ว');
+    }
+
+    function quickSelectServiceForBooking(serviceId) {
+      if (!calcSelectedIds.includes(serviceId)) {
+        calcSelectedIds.push(serviceId);
+        renderBudgetCalculator();
+      }
+      const cb = document.querySelector(`input[name="bookingServiceOption"][value="${serviceId}"]`);
+      if (cb) cb.checked = true;
+      document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+      showToast('เพิ่มบริการลงในฟอร์มจองคิวเรียบร้อย');
+    }
+
+    // ==================== 3. INTERACTIVE BEFORE / AFTER SLIDER ====================
+    function renderBeforeAfterSection() {
+      const grid = document.getElementById('beforeAfterGrid');
+      grid.innerHTML = appState.beforeAfterCases.map(item => `
+        <div class="bg-white rounded-[28px] overflow-hidden border border-dusty-200 shadow-card">
+          <div class="ba-container aspect-[4/3] bg-dusty-100 cursor-ew-resize"
+               onmousemove="moveBeforeAfterSlider(event, this)"
+               ontouchmove="moveBeforeAfterSlider(event, this)">
+            <img
+              src="${escapeHtml(item.afterImg)}"
+              onerror="this.src='https://placehold.co/800x600/EBF3F5/477282?text=AFTER'"
+              alt="After"
+              class="w-full h-full object-cover pointer-events-none"
+            />
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-dusty-600/90 text-white text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm">
+              AFTER
+            </span>
+
+            <div class="ba-before-wrapper">
+              <img
+                src="${escapeHtml(item.beforeImg)}"
+                onerror="this.src='https://placehold.co/800x600/D2E4E9/2E4A55?text=BEFORE'"
+                alt="Before"
+                class="w-full h-full object-cover pointer-events-none max-w-none"
+                style="width: 100%;"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-ink-900/75 text-white text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm">
+                BEFORE
+              </span>
+            </div>
+
+            <div class="ba-divider">
+              <div class="ba-handle">
+                <i data-lucide="chevrons-left-right" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-dusty-100 text-dusty-700 text-xs font-semibold">
+                ${escapeHtml(item.tag)}
+              </span>
+
+              ${
+                isOwnerLoggedIn
+                  ? `
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openBeforeAfterModal('${item.id}')" class="px-3 py-1 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold hover:bg-amber-100 flex items-center gap-1">
+                      <i data-lucide="pencil" class="w-3 h-3"></i> แก้ไขเคส
+                    </button>
+                    <button onclick="deleteBeforeAfter('${item.id}')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold hover:bg-rose-100">
+                      <i data-lucide="trash-2" class="w-3 h-3"></i>
+                    </button>
+                  </div>
+                `
+                  : ''
+              }
+            </div>
+
+            <h3 class="text-lg font-bold text-ink-900">${escapeHtml(item.titleTh)}</h3>
+            <p class="text-xs font-semibold text-dusty-600 mb-2">${escapeHtml(item.titleEn)}</p>
+            <p class="text-xs sm:text-sm text-ink-600 leading-relaxed">${escapeHtml(item.descTh)}</p>
+            <p class="text-xs text-ink-400 mt-1 italic">${escapeHtml(item.descEn)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      syncBeforeImagesWidth();
+    }
+
+    function moveBeforeAfterSlider(event, container) {
+      const rect = container.getBoundingClientRect();
+      const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+      let offsetX = clientX - rect.left;
+      offsetX = Math.max(0, Math.min(offsetX, rect.width));
+      const percent = (offsetX / rect.width) * 100;
+
+      const wrapper = container.querySelector('.ba-before-wrapper');
+      const divider = container.querySelector('.ba-divider');
+      if (wrapper) wrapper.style.width = `${percent}%`;
+      if (divider) divider.style.left = `${percent}%`;
+    }
+
+    function syncBeforeImagesWidth() {
+      document.querySelectorAll('.ba-container').forEach(container => {
+        const beforeImg = container.querySelector('.ba-before-wrapper img');
+        if (beforeImg) {
+          beforeImg.style.width = `${container.offsetWidth}px`;
+        }
+      });
+    }
+    window.addEventListener('resize', syncBeforeImagesWidth);
+
+    // ==================== 4. BILINGUAL COLLECTIONS & MODEL LOOKBOOK ====================
+    function setCollectionFilter(filter) {
+      activeCollectionFilter = filter;
+      document.querySelectorAll('.col-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'col-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-dusty-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'col-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-700 border border-dusty-200 hover:bg-dusty-50 transition';
+        }
+      });
+      renderCollectionsSection();
+      bindTiltCards();
+      lucide.createIcons();
+    }
+
+    function renderCollectionsSection() {
+      const grid = document.getElementById('collectionsGrid');
+      const filtered = activeCollectionFilter === 'all'
+        ? appState.collections
+        : appState.collections.filter(c => c.category === activeCollectionFilter);
+
+      grid.innerHTML = filtered.map(col => `
+        <div class="tilt-card bg-white rounded-[28px] overflow-hidden border border-dusty-200 shadow-card hover:shadow-soft transition flex flex-col justify-between group">
+          <div onclick="openLookbookLightbox('${col.id}')" class="cursor-pointer">
+            <div class="relative aspect-[4/4.5] bg-dusty-100 overflow-hidden">
+              <img
+                src="${escapeHtml(col.image)}"
+                onerror="this.src='https://placehold.co/700x800/EBF3F5/477282?text=RAGEIN+SEOUL'"
+                alt="${escapeHtml(col.titleEn)}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+              />
+              <div class="absolute top-3.5 left-3.5">
+                <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-dusty-700 text-[11px] font-bold shadow-sm">
+                  ${col.category === 'model' ? 'MODEL MUSE • นางแบบ' : 'COLLECTION • คอลเลกชัน'}
+                </span>
+              </div>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-ink-900/70 text-white text-[10px] font-semibold backdrop-blur-sm opacity-90 group-hover:opacity-100">
+                🔍 คลิกดูรายละเอียด
+              </div>
+            </div>
+
+            <div class="p-5 space-y-2">
+              <div class="inline-block px-3 py-1 rounded-xl bg-dusty-50 border border-dusty-200 text-[11px] font-semibold text-dusty-700">
+                ${escapeHtml(col.tagTh)} • ${escapeHtml(col.tagEn)}
+              </div>
+
+              <div>
+                <h3 class="text-lg font-bold text-ink-900">${escapeHtml(col.titleTh)}</h3>
+                <p class="text-xs font-semibold text-dusty-600">${escapeHtml(col.titleEn)}</p>
+              </div>
+
+              <div class="pt-1 space-y-1">
+                <p class="text-xs text-ink-600 leading-relaxed">${escapeHtml(col.descTh)}</p>
+                <p class="text-[11px] text-ink-400 italic leading-relaxed">${escapeHtml(col.descEn)}</p>
+              </div>
+            </div>
+          </div>
+
+          ${
+            isOwnerLoggedIn
+              ? `
+              <div class="px-5 pb-5 pt-2 flex items-center gap-2 border-t border-dusty-100">
+                <button onclick="openCollectionModal('${col.id}')" class="flex-1 py-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold hover:bg-amber-100 flex items-center justify-center gap-1">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i> แก้ไขการ์ด
+                </button>
+                <button onclick="deleteCollection('${col.id}')" class="p-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            `
+              : ''
+          }
+        </div>
+      `).join('');
+    }
+
+    // ==================== 5. BILINGUAL BOOKING & IG PASS GENERATOR ====================
+    function renderBookingServiceOptions() {
+      const container = document.getElementById('bookingServiceCheckboxes');
+      container.innerHTML = appState.services.map(srv => `
+        <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-cream-100 border border-dusty-200 hover:border-dusty-400 cursor-pointer transition">
+          <input type="checkbox" name="bookingServiceOption" value="${srv.id}" class="mt-1 accent-[#5B8C9E] w-4 h-4 rounded" />
+          <div class="text-xs">
+            <p class="font-bold text-ink-900">${escapeHtml(srv.nameTh)} / ${escapeHtml(srv.nameEn)}</p>
+            <p class="text-dusty-600 font-semibold mt-0.5">${formatPriceRange(srv.minPrice, srv.maxPrice)}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function submitBookingForm(event) {
+      event.preventDefault();
+
+      const openSlotIndex = appState.slots.findIndex(s => s.status === 'available');
+      if (openSlotIndex === -1) {
+        showToast('คิวรอบปัจจุบันเต็ม 5/5 คิวแล้ว กรุณากดเปิดรับรอบถัดไป (+5 คิว) ก่อนจองค่ะ');
+        document.getElementById('queue-section').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const clientName = document.getElementById('bookClientName').value.trim();
+      let clientIG = document.getElementById('bookClientIG').value.trim();
+      if (clientIG && !clientIG.startsWith('@')) clientIG = '@' + clientIG;
+
+      const selectedCheckboxes = Array.from(document.querySelectorAll('input[name="bookingServiceOption"]:checked'));
+      if (selectedCheckboxes.length === 0) {
+        showToast('กรุณาเลือกบริการที่ต้องการจองอย่างน้อย 1 รายการค่ะ');
+        return;
+      }
+
+      const selectedServices = selectedCheckboxes
+        .map(cb => appState.services.find(s => s.id === cb.value))
+        .filter(Boolean);
+
+      const photoCount = Math.max(1, parseInt(document.getElementById('bookPhotoCount').value || '1', 10));
+      const styleTone = document.getElementById('bookStyleTone').value;
+      const notes = document.getElementById('bookNotes').value.trim() || '-';
+
+      let estMin = 0;
+      let estMax = 0;
+      selectedServices.forEach(s => {
+        estMin += Number(s.minPrice) * photoCount;
+        estMax += Number(s.maxPrice) * photoCount;
+      });
+      const estPriceText = estMin === estMax
+        ? `${estMin.toLocaleString()} THB`
+        : `${estMin.toLocaleString()} - ${estMax.toLocaleString()} THB`;
+
+      const slotNo = openSlotIndex + 1;
+      const passCode = `#RS-B${appState.batchNumber}-0${slotNo}`;
+      const bilingualServicesList = selectedServices
+        .map(s => `${s.nameTh} (${s.nameEn})`)
+        .join(', ');
+
+      appState.slots[openSlotIndex] = {
+        slotNo,
+        status: 'booked',
+        clientName,
+        clientIG,
+        serviceSummary: bilingualServicesList,
+        passCode
+      };
+      saveStudioState();
+      renderQueueSection();
+      bindTiltCards();
+      lucide.createIcons();
+
+      latestQueuePassText = [
+        `✦ RAGEIN ✦ SEOUL — QUEUE PASS (${passCode}) ✦`,
+        `รอบคิว / Batch: Batch #${appState.batchNumber} (คิวที่ 0${slotNo}/5)`,
+        `ลูกค้า / Client: ${clientName} (${clientIG})`,
+        `บริการที่จอง / Services: ${bilingualServicesList}`,
+        `จำนวนรูป / Photos: ${photoCount} รูป`,
+        `โทนภาพ / Style: ${styleTone}`,
+        `งบประเมิน / Est. Total: ${estPriceText}`,
+        `บรีฟงาน / Notes: ${notes}`,
+        `------------------------------`,
+        `ส่งแจ้งคิวไปยัง @ragein_seoul.official & @ragein_nn`
+      ].join('\n');
+
+      document.getElementById('passCodeBadge').textContent = passCode;
+      document.getElementById('queuePassContent').innerHTML = `
+        <div class="space-y-2.5 text-xs">
+          <div class="flex justify-between items-center p-2.5 rounded-xl bg-dusty-50 border border-dusty-200">
+            <span class="text-ink-500">รอบคิว / Batch Slot:</span>
+            <span class="font-bold text-dusty-700">Batch #${appState.batchNumber} — คิวที่ 0${slotNo}/5</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-ink-500">ชื่อลูกค้า / Client:</span>
+            <span class="font-bold text-ink-900">${escapeHtml(clientName)} (${escapeHtml(clientIG)})</span>
+          </div>
+          <div>
+            <span class="text-ink-500 block mb-1">บริการที่จอง / Services (TH + EN):</span>
+            <div class="p-2.5 rounded-xl bg-cream-100 border border-dusty-200 font-semibold text-ink-800">
+              ${escapeHtml(bilingualServicesList)}
+            </div>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-ink-500">จำนวนรูป / Photos:</span>
+            <span class="font-bold text-ink-900">${photoCount} รูป</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-ink-500">ราคาประเมิน / Est. Price:</span>
+            <span class="font-bold text-dusty-700">${estPriceText}</span>
+          </div>
+          <div class="pt-1">
+            <button onclick="copyText(latestQueuePassText, 'คัดลอกรายละเอียดใบคิวสองภาษาแล้ว!')" class="w-full py-2 rounded-xl bg-cream-100 hover:bg-dusty-100 border border-dusty-200 text-dusty-800 font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>คัดลอกข้อความใบคิว / Copy Queue Pass</span>
+            </button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+
+      // Celebratory Starburst Effect
+      spawnStardust(window.innerWidth / 2, window.innerHeight / 2, 24);
+      copyText(latestQueuePassText, `จองคิว ${passCode} สำเร็จ! คัดลอกใบคิวเตรียมส่ง IG แล้ว ✦`);
+      event.target.reset();
+    }
+
+    function copyAndOpenIG(url, igHandle) {
+      const msgToCopy = latestQueuePassText || `สวัสดีค่ะ สนใจจองคิวแต่งภาพกับ RAGEIN ✦ SEOUL (${igHandle}) ค่ะ ✨`;
+      copyText(msgToCopy, `คัดลอกข้อความแล้ว กำลังเปิด Instagram ${igHandle}...`);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==================== 6. OWNER STUDIO AUTH & FULL CRUD EDITORS ====================
+    function handleOwnerButtonClick() {
+      if (isOwnerLoggedIn) {
+        document.getElementById('adminControlBanner').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        openModal('ownerLoginModal');
+      }
+    }
+
+    function submitOwnerLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPasswordInput').value;
+
+      if (email === appState.ownerAuth.email.toLowerCase() && pass === appState.ownerAuth.password) {
+        isOwnerLoggedIn = true;
+        closeModal('ownerLoginModal');
+        renderAll();
+        showToast('ยินดีต้อนรับเจ้าของร้าน RAGEIN SEOUL! ปลดล็อกโหมดแก้ไขแล้ว');
+      } else {
+        showToast('อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง');
+      }
+    }
+
+    function logoutOwner() {
+      isOwnerLoggedIn = false;
+      renderAll();
+      showToast('ออกจากโหมดเจ้าของร้านแล้ว');
+    }
+
+    function updateAdminVisibility() {
+      const banner = document.getElementById('adminControlBanner');
+      const btnIcon = document.getElementById('ownerBtnIcon');
+      const btnLabel = document.getElementById('ownerBtnLabel');
+
+      document.querySelectorAll('.admin-only').forEach(el => {
+        if (isOwnerLoggedIn) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      if (isOwnerLoggedIn) {
+        banner.classList.remove('hidden');
+        btnIcon.setAttribute('data-lucide', 'unlock');
+        btnLabel.textContent = 'Owner Active';
+      } else {
+        banner.classList.add('hidden');
+        btnIcon.setAttribute('data-lucide', 'lock');
+        btnLabel.textContent = 'Owner';
+      }
+    }
+
+    // --- Service CRUD ---
+    function openServiceModal(serviceId = '') {
+      if (!isOwnerLoggedIn) return;
+      const isEdit = Boolean(serviceId);
+      document.getElementById('serviceModalTitle').textContent = isEdit ? 'แก้ไขบริการ / Edit Service' : 'เพิ่มบริการใหม่ / Add New Service';
+      document.getElementById('editServiceId').value = serviceId;
+
+      if (isEdit) {
+        const srv = appState.services.find(s => s.id === serviceId);
+        document.getElementById('editServiceNameTh').value = srv.nameTh;
+        document.getElementById('editServiceNameEn').value = srv.nameEn;
+        document.getElementById('editServiceMinPrice').value = srv.minPrice;
+        document.getElementById('editServiceMaxPrice').value = srv.maxPrice;
+        document.getElementById('editServiceDescTh').value = srv.descTh;
+        document.getElementById('editServiceDescEn').value = srv.descEn;
+        document.getElementById('editServiceImgUrl').value = srv.image;
+        document.getElementById('serviceImgPreview').src = srv.image;
+      } else {
+        document.getElementById('editServiceNameTh').value = '';
+        document.getElementById('editServiceNameEn').value = '';
+        document.getElementById('editServiceMinPrice').value = 100;
+        document.getElementById('editServiceMaxPrice').value = 200;
+        document.getElementById('editServiceDescTh').value = '';
+        document.getElementById('editServiceDescEn').value = '';
+        const placeholder = 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=700&q=80';
+        document.getElementById('editServiceImgUrl').value = placeholder;
+        document.getElementById('serviceImgPreview').src = placeholder;
+      }
+
+      openModal('serviceEditorModal');
+    }
+
+    function saveServiceEditor(event) {
+      event.preventDefault();
+      const id = document.getElementById('editServiceId').value;
+      const payload = {
+        id: id || 'srv-' + Date.now(),
+        nameTh: document.getElementById('editServiceNameTh').value.trim(),
+        nameEn: document.getElementById('editServiceNameEn').value.trim(),
+        minPrice: Number(document.getElementById('editServiceMinPrice').value),
+        maxPrice: Number(document.getElementById('editServiceMaxPrice').value),
+        descTh: document.getElementById('editServiceDescTh').value.trim(),
+        descEn: document.getElementById('editServiceDescEn').value.trim(),
+        image: document.getElementById('editServiceImgUrl').value.trim() || 'https://placehold.co/600x450/EBF3F5/477282?text=Service'
+      };
+
+      if (id) {
+        const idx = appState.services.findIndex(s => s.id === id);
+        if (idx !== -1) appState.services[idx] = payload;
+      } else {
+        appState.services.push(payload);
+      }
+
+      saveStudioState();
+      closeModal('serviceEditorModal');
+      renderAll();
+      showToast('บันทึกบริการและซิงก์ไปยังเครื่องคำนวณและฟอร์มจองคิวแล้ว!');
+    }
+
+    function deleteService(serviceId) {
+      if (!isOwnerLoggedIn) return;
+      if (appState.services.length <= 1) {
+        showToast('ต้องมีบริการอย่างน้อย 1 รายการในร้านค่ะ');
+        return;
+      }
+      appState.services = appState.services.filter(s => s.id !== serviceId);
+      saveStudioState();
+      renderAll();
+      showToast('ลบบริการเรียบร้อยแล้ว');
+    }
+
+    // --- Before / After CRUD ---
+    function openBeforeAfterModal(baId = '') {
+      if (!isOwnerLoggedIn) return;
+      const isEdit = Boolean(baId);
+      document.getElementById('baModalTitle').textContent = isEdit ? 'แก้ไขเคส Before / After' : 'เพิ่มเคส Before / After ใหม่';
+      document.getElementById('editBaId').value = baId;
+
+      if (isEdit) {
+        const item = appState.beforeAfterCases.find(b => b.id === baId);
+        document.getElementById('editBaTitleTh').value = item.titleTh;
+        document.getElementById('editBaTitleEn').value = item.titleEn;
+        document.getElementById('editBaTag').value = item.tag;
+        document.getElementById('editBaDescTh').value = item.descTh;
+        document.getElementById('editBaDescEn').value = item.descEn;
+        document.getElementById('editBaBeforeUrl').value = item.beforeImg;
+        document.getElementById('editBaAfterUrl').value = item.afterImg;
+        document.getElementById('baBeforePreview').src = item.beforeImg;
+        document.getElementById('baAfterPreview').src = item.afterImg;
+      } else {
+        document.getElementById('editBaTitleTh').value = '';
+        document.getElementById('editBaTitleEn').value = '';
+        document.getElementById('editBaTag').value = 'รีทัชผิว + ทำหน้า / Retouch & Face Sculpt';
+        document.getElementById('editBaDescTh').value = '';
+        document.getElementById('editBaDescEn').value = '';
+        const defBefore = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80';
+        const defAfter = 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=85';
+        document.getElementById('editBaBeforeUrl').value = defBefore;
+        document.getElementById('editBaAfterUrl').value = defAfter;
+        document.getElementById('baBeforePreview').src = defBefore;
+        document.getElementById('baAfterPreview').src = defAfter;
+      }
+
+      openModal('beforeAfterEditorModal');
+    }
+
+    function saveBeforeAfterEditor(event) {
+      event.preventDefault();
+      const id = document.getElementById('editBaId').value;
+      const payload = {
+        id: id || 'ba-' + Date.now(),
+        titleTh: document.getElementById('editBaTitleTh').value.trim(),
+        titleEn: document.getElementById('editBaTitleEn').value.trim(),
+        tag: document.getElementById('editBaTag').value.trim(),
+        descTh: document.getElementById('editBaDescTh').value.trim(),
+        descEn: document.getElementById('editBaDescEn').value.trim(),
+        beforeImg: document.getElementById('editBaBeforeUrl').value.trim(),
+        afterImg: document.getElementById('editBaAfterUrl').value.trim()
+      };
+
+      if (id) {
+        const idx = appState.beforeAfterCases.findIndex(b => b.id === id);
+        if (idx !== -1) appState.beforeAfterCases[idx] = payload;
+      } else {
+        appState.beforeAfterCases.push(payload);
+      }
+
+      saveStudioState();
+      closeModal('beforeAfterEditorModal');
+      renderBeforeAfterSection();
+      lucide.createIcons();
+      showToast('บันทึกผลงาน Before / After เรียบร้อยแล้ว!');
+    }
+
+    function deleteBeforeAfter(baId) {
+      if (!isOwnerLoggedIn) return;
+      appState.beforeAfterCases = appState.beforeAfterCases.filter(b => b.id !== baId);
+      saveStudioState();
+      renderBeforeAfterSection();
+      lucide.createIcons();
+      showToast('ลบเคส Before / After เรียบร้อยแล้ว');
+    }
+
+    // --- Collection & Model Lookbook CRUD ---
+    function openCollectionModal(colId = '') {
+      if (!isOwnerLoggedIn) return;
+      const isEdit = Boolean(colId);
+      document.getElementById('colModalTitle').textContent = isEdit ? 'แก้ไขคอลเลกชัน / นางแบบ' : 'เพิ่มคอลเลกชัน / ภาพนางแบบใหม่';
+      document.getElementById('editColId').value = colId;
+
+      if (isEdit) {
+        const col = appState.collections.find(c => c.id === colId);
+        document.getElementById('editColCategory').value = col.category;
+        document.getElementById('editColTitleTh').value = col.titleTh;
+        document.getElementById('editColTitleEn').value = col.titleEn;
+        document.getElementById('editColTagTh').value = col.tagTh;
+        document.getElementById('editColTagEn').value = col.tagEn;
+        document.getElementById('editColDescTh').value = col.descTh;
+        document.getElementById('editColDescEn').value = col.descEn;
+        document.getElementById('editColImgUrl').value = col.image;
+        document.getElementById('colImgPreview').src = col.image;
+      } else {
+        document.getElementById('editColCategory').value = 'collection';
+        document.getElementById('editColTitleTh').value = '';
+        document.getElementById('editColTitleEn').value = '';
+        document.getElementById('editColTagTh').value = '';
+        document.getElementById('editColTagEn').value = '';
+        document.getElementById('editColDescTh').value = '';
+        document.getElementById('editColDescEn').value = '';
+        const defImg = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85';
+        document.getElementById('editColImgUrl').value = defImg;
+        document.getElementById('colImgPreview').src = defImg;
+      }
+
+      openModal('collectionEditorModal');
+    }
+
+    function saveCollectionEditor(event) {
+      event.preventDefault();
+      const id = document.getElementById('editColId').value;
+      const payload = {
+        id: id || 'col-' + Date.now(),
+        category: document.getElementById('editColCategory').value,
+        titleTh: document.getElementById('editColTitleTh').value.trim(),
+        titleEn: document.getElementById('editColTitleEn').value.trim(),
+        tagTh: document.getElementById('editColTagTh').value.trim(),
+        tagEn: document.getElementById('editColTagEn').value.trim(),
+        descTh: document.getElementById('editColDescTh').value.trim(),
+        descEn: document.getElementById('editColDescEn').value.trim(),
+        image: document.getElementById('editColImgUrl').value.trim()
+      };
+
+      if (id) {
+        const idx = appState.collections.findIndex(c => c.id === id);
+        if (idx !== -1) appState.collections[idx] = payload;
+      } else {
+        appState.collections.push(payload);
+      }
+
+      saveStudioState();
+      closeModal('collectionEditorModal');
+      renderCollectionsSection();
+      bindTiltCards();
+      lucide.createIcons();
+      showToast('บันทึกคอลเลกชัน / ภาพนางแบบเรียบร้อยแล้ว!');
+    }
+
+    function deleteCollection(colId) {
+      if (!isOwnerLoggedIn) return;
+      appState.collections = appState.collections.filter(c => c.id !== colId);
+      saveStudioState();
+      renderCollectionsSection();
+      bindTiltCards();
+      lucide.createIcons();
+      showToast('ลบการ์ดคอลเลกชันเรียบร้อยแล้ว');
+    }
+
+    // --- Owner Password & Backup Utilities ---
+    function openPasswordChangeModal() {
+      document.getElementById('newOwnerEmail').value = appState.ownerAuth.email;
+      document.getElementById('newOwnerPass').value = appState.ownerAuth.password;
+      openModal('passwordChangeModal');
+    }
+
+    function saveOwnerCredentials(event) {
+      event.preventDefault();
+      appState.ownerAuth.email = document.getElementById('newOwnerEmail').value.trim();
+      appState.ownerAuth.password = document.getElementById('newOwnerPass').value;
+      saveStudioState();
+      closeModal('passwordChangeModal');
+      showToast('อัปเดตอีเมลและรหัสผ่านเจ้าของร้านเรียบร้อย!');
+    }
+
+    function exportStudioBackup() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ragein-seoul-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สำรองข้อมูลสตูดิโอเรียบร้อย');
+    }
+
+    function importStudioBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appState = { ...DEFAULT_STATE, ...imported };
+          saveStudioState();
+          renderAll();
+          showToast('นำเข้าข้อมูลสตูดิโอเรียบร้อยแล้ว!');
+        } catch (err) {
+          showToast('ไฟล์สำรองข้อมูลไม่ถูกต้อง');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultData() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveStudioState();
+      renderAll();
+      showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อย');
+    }
+
+    // --- Local Image File Upload (Compressed Data URL for smooth LocalStorage) ---
+    function handleImageFileUpload(event, targetInputId, previewImgId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 900;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById(targetInputId).value = compressedDataUrl;
+          document.getElementById(previewImgId).src = compressedDataUrl;
+          showToast('อัปโหลดและปรับขนาดรูปภาพพร้อมใช้งานแล้ว');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==================== HELPER UTILITIES ====================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function copyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        if (successMsg) showToast(successMsg);
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตนเอง');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      box.classList.remove('translate-y-10', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-10', 'opacity-0');
+      }, 3400);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+    const RAGEIN_SB_CONFIG_KEY = 'ragein_seoul_sb_config_v1';
+const RAGEIN_STATE_ROW_ID = 'ragein-seoul-main';
+const RAGEIN_IMAGE_BUCKET = 'studio-images';
+
+let rageinSbClient = null;
+
+function getSavedSupabaseConfig() {
+  try {
+    return JSON.parse(localStorage.getItem(RAGEIN_SB_CONFIG_KEY) || '{}');
+  } catch (_) {
+    return {};
+  }
+}
+
+function initRageinSupabase() {
+  const urlEl = document.getElementById('ragein-sb-url');
+  const keyEl = document.getElementById('ragein-sb-key');
+  const saveBtn = document.getElementById('ragein-sb-save');
+  const statusEl = document.getElementById('ragein-sb-status');
+
+  const cfg = getSavedSupabaseConfig();
+  if (urlEl && cfg.url) urlEl.value = cfg.url;
+  if (keyEl && cfg.key) keyEl.value = cfg.key;
+
+  if (cfg.url && cfg.key && window.supabase) {
+    rageinSbClient = window.supabase.createClient(cfg.url, cfg.key);
+    if (statusEl) statusEl.textContent = 'พร้อมใช้งาน Supabase แล้ว';
+  }
+
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      const url = (urlEl?.value || '').trim();
+      const key = (keyEl?.value || '').trim();
+      if (!url || !key) {
+        if (statusEl) statusEl.textContent = 'กรุณากรอก Project URL และ Key ให้ครบ';
+        return;
+      }
+      localStorage.setItem(RAGEIN_SB_CONFIG_KEY, JSON.stringify({ url, key }));
+      rageinSbClient = window.supabase ? window.supabase.createClient(url, key) : null;
+      if (statusEl) {
+        statusEl.textContent = rageinSbClient
+          ? 'บันทึกและเชื่อมต่อแล้ว'
+          : 'บันทึกแล้ว (รอโหลดไลบรารี Supabase)';
+      }
+    });
+  }
+}
+
+async function loadStudioStateFromCloud() {
+  if (!rageinSbClient) return null;
+  const { data, error } = await rageinSbClient
+    .from('studio_state')
+    .select('data, updated_at')
+    .eq('id', RAGEIN_STATE_ROW_ID)
+    .single();
+  if (error) {
+    console.warn('Load studio_state error:', error.message);
+    return null;
+  }
+  return data?.data || null;
+}
+
+async function saveStudioStateToCloud(studioData) {
+  if (!rageinSbClient) throw new Error('ยังไม่ได้ตั้งค่า Supabase URL และ Key');
+  const { data, error } = await rageinSbClient
+    .from('studio_state')
+    .upsert(
+      {
+        id: RAGEIN_STATE_ROW_ID,
+        data: studioData,
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: 'id' }
+    )
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+async function uploadStudioImage(file, folder = 'uploads') {
+  if (!rageinSbClient) throw new Error('ยังไม่ได้ตั้งค่า Supabase URL และ Key');
+  const safeName = `${folder}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+  const { error: uploadError } = await rageinSbClient
+    .storage
+    .from(RAGEIN_IMAGE_BUCKET)
+    .upload(safeName, file, { upsert: false });
+  if (uploadError) throw uploadError;
+
+  const { data: publicUrlData } = rageinSbClient
+    .storage
+    .from(RAGEIN_IMAGE_BUCKET)
+    .getPublicUrl(safeName);
+  return publicUrlData.publicUrl;
+}
+
+document.addEventListener('DOMContentLoaded', initRageinSupabase);
+  </script>
+</body>
+</html>
